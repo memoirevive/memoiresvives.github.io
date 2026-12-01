@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Les Nouvelles Cassettes · Votre histoire familiale, contée par ceux qui l'ont vécue</title>
   <meta name="description" content="Les Nouvelles Cassettes : des podcasts familiaux réalisés sur mesure par Sophie Hasson, pour recueillir vos récits et ceux de vos proches." />
-  <link rel="icon" href="favicon.ico?v=3" sizes="16x16 32x32 48x48" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=3" />
-  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=3" />
-  <link rel="apple-touch-icon" href="assets/favicon-180.png?v=3" />
+  <link rel="icon" href="favicon.ico?v=5" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=5" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=5" />
+  <link rel="apple-touch-icon" href="assets/favicon-180.png?v=5" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&family=Shadows+Into+Light+Two&family=Special+Elite&display=swap" rel="stylesheet" />
@@ -130,7 +130,9 @@
       white-space:nowrap;
       color:var(--ink);
     }
-    .brand{text-decoration:none; font-size:19px}
+    .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
+    .brand-icon{height:42px; width:auto}
+    .brand-word{font-family:var(--mono); font-weight:500; font-size:13px; line-height:1.05; letter-spacing:.02em; color:#211D1A}
     .nav{display:flex; align-items:center; gap:10px}
     .nav a{
       position:relative;
@@ -248,7 +250,7 @@
     }
     .listen{font-family:var(--mono); font-size:13px; display:flex; align-items:center; gap:8px}
     .listen::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--accent)}
-    .format iframe{display:block; width:100%; height:190px; border:0; border-radius:8px}
+    .format iframe{display:block; width:100%; height:200px; border:0; border-radius:8px}
 
     /* Étapes */
     .step{
@@ -328,7 +330,8 @@
     }
     @media (max-width: 560px){
       .site-header .wrap{height:58px}
-      .brand{font-size:16px}
+      .brand-icon{height:36px}
+      .brand-word{font-size:11.5px}
       .card-row{grid-template-columns:1fr}
       .card-row > *{min-height:52px}
       .timeline li{grid-template-columns:1fr; gap:4px}
@@ -342,7 +345,7 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a href="#top" class="brand typewriter" aria-label="Les Nouvelles Cassettes, retour en haut">Les Nouvelles Cassettes</a>
+    <a href="#top" class="brand" aria-label="Les Nouvelles Cassettes, retour en haut"><img class="brand-icon" src="assets/logo-lnc.svg" alt="" /><span class="brand-word">Les<br />Nouvelles<br />Cassettes</span></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">menu</button>
     <nav class="nav" id="mainNav">
       <a href="#sophie">l'intervieweuse</a>
@@ -441,7 +444,7 @@
           <div class="example">
             <blockquote>À 100 ans, Claudine m'a accueillie dans la chambre de sa maison de retraite à Bordeaux. Ses 3 enfants, 5 petits-enfants et 4 arrière-petits-enfants ont découvert une série de 3 épisodes dans laquelle Claudine raconte l'histoire de ses ancêtres, de sa naissance en Syrie en 1924 à son arrivée en France en 1945.</blockquote>
             <div class="listen">écoutez un extrait</div>
-            <iframe title="Extrait : Portrait" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/6930b2480c2b3ca2d87a8f7e?font-family=Inter&font-src=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DInter"></iframe>
+            <iframe title="Extrait : Portrait" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/6930b2480c2b3ca2d87a8f7e?accentColor=130360&bgColor=f6e6d0&secondaryColor=1e0847"></iframe>
           </div>
         </article>
 
@@ -451,7 +454,7 @@
           <div class="example">
             <blockquote>Pascal et Julia se replongent dans le souvenir de leur première rencontre, dans une salle de cinéma à Chicago, il y a trente-cinq ans.</blockquote>
             <div class="listen">écoutez un extrait</div>
-            <iframe title="Extrait : Voix croisées" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/693f4ee59278bf5c1c02cdbe?font-family=Inter&font-src=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DInter"></iframe>
+            <iframe title="Extrait : Voix croisées" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/693f4ee59278bf5c1c02cdbe?accentColor=130360&bgColor=f6e6d0&secondaryColor=130f95"></iframe>
           </div>
         </article>
 
@@ -461,7 +464,7 @@
           <div class="example">
             <blockquote>Une famille raconte l'histoire de Nadia, une enfant placée chez eux, qui les a marqués chacun à leur manière.</blockquote>
             <div class="listen">écoutez un extrait</div>
-            <iframe title="Extrait : Étape de vie" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/6930bf13fb6ea8e378359f78?font-family=Inter&font-src=https%3A%2F%2Ffonts.googleapis.com%2Fcss%3Ffamily%3DInter"></iframe>
+            <iframe title="Extrait : Étape de vie" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/6930bf13fb6ea8e378359f78?accentColor=130360&bgColor=f6e6d0&secondaryColor=433e3c"></iframe>
           </div>
         </article>
       </div>
