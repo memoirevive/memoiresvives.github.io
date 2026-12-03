@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Mentions légales · Les Nouvelles Cassettes</title>
+  <link rel="icon" href="favicon.ico?v=6" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6" />
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=6" />
+  <link rel="apple-touch-icon" href="assets/favicon-180.png?v=6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&family=Shadows+Into+Light+Two&family=Special+Elite&display=swap" rel="stylesheet" />
+  <style>
+    /* Le site est la carte de visite dépliée : chaque bloc est une carte blanche
+       à coins arrondis, découpée en cases par des filets noirs. */
+    :root{
+      --ground: #EDECE7;   /* fond de page, gris chaud très léger */
+      --card:   #FFFFFF;   /* la carte */
+      --ink:    #111111;   /* texte et filets */
+      --muted:  #57554F;   /* texte secondaire */
+      --tape:   #E7E3D0;   /* ruban adhésif */
+      --hover:  #F4F3EF;   /* survol des cases */
+      --accent: #FF4316;   /* le point orange */
+
+      --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      --text:    "Inter", "Helvetica Neue", Arial, sans-serif;
+      --mono:    "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+      --hand:    "Shadows Into Light Two", "Segoe Print", "Bradley Hand", cursive;
+
+      --line: 1.5px;
+      --radius: 14px;
+      --maxw: 1080px;
+      --pad: clamp(20px, 3vw, 32px);
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth; scroll-padding-top:80px}
+    @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+    body{
+      margin:0;
+      font-family:var(--text);
+      font-size:16px;
+      line-height:1.6;
+      color:var(--ink);
+      background:var(--ground);
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit}
+    p{margin:0}
+    :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+
+    .wrap{
+      max-width:var(--maxw); margin:0 auto;
+      padding-left:max(16px, env(safe-area-inset-left, 0px));
+      padding-right:max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    /* ---------- Briques de la carte ---------- */
+    .card{
+      background:var(--card);
+      border:var(--line) solid var(--ink);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    /* grille à filets : l'écart laisse apparaître la couleur du trait */
+    .cells{display:grid; gap:var(--line); background:var(--ink)}
+    .cells > *{background:var(--card); min-width:0}
+    .cols-2{grid-template-columns:1fr 1fr}
+    .cols-3{grid-template-columns:repeat(3, 1fr)}
+    .rule{border-top:var(--line) solid var(--ink)}
+
+    .dot{
+      display:inline-block;
+      width:.36em; height:.36em;
+      margin-left:.28em;
+      border-radius:50%;
+      background:var(--accent);
+      vertical-align:.08em;
+    }
+    .mono{font-family:var(--mono); letter-spacing:.01em}
+    .hand{font-family:var(--hand); line-height:1; font-weight:400}
+
+    /* Le ruban adhésif : papier translucide, fibres, pli et bords déchirés */
+    .tape{
+      display:inline-block;
+      position:relative;
+      isolation:isolate;
+      padding:.3em 1.15em .22em;
+      font-family:var(--hand);
+      font-weight:400;
+      line-height:1;
+      letter-spacing:.01em;
+      white-space:nowrap;
+      color:#1B1A17;
+      filter:drop-shadow(0 1px 1px rgba(0,0,0,.10)) drop-shadow(0 3px 6px rgba(0,0,0,.06));
+    }
+    .tape::before{
+      content:"";
+      position:absolute; inset:0; z-index:-1;
+      background:
+        linear-gradient(101deg, transparent 63%, rgba(255,255,255,.55) 64.2%, rgba(120,112,86,.10) 65.4%, transparent 67%),
+        linear-gradient(97deg, transparent 21%, rgba(255,255,255,.30) 22%, transparent 24.5%),
+        linear-gradient(180deg, rgba(90,84,60,.07), transparent 18%, transparent 80%, rgba(90,84,60,.09)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .32' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .39 0 0 0 0 .30 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        rgba(229,225,205,.94);
+      clip-path:polygon(1.2% 0, 98.5% 1%, 100% 8%, 98.9% 15%, 99.8% 22%, 98.2% 30%, 99.5% 38%, 98.6% 46%, 100% 54%, 98.4% 62%, 99.6% 70%, 98.1% 78%, 99.4% 86%, 98.7% 93%, 99.6% 100%, 1.6% 99%, .3% 92%, 1.8% 85%, .6% 77%, 2% 69%, .2% 61%, 1.4% 53%, 0 45%, 1.7% 37%, .5% 29%, 2.1% 21%, .4% 13%, 1.5% 6%);
+    }
+
+    /* ---------- En-tête ---------- */
+    body::before{
+      content:""; position:fixed; inset:0 0 auto; z-index:60;
+      height:env(safe-area-inset-top, 0px); background:var(--ground);
+    }
+    .site-header{
+      position:sticky; top:env(safe-area-inset-top, 0px); z-index:50;
+      background:rgba(237,236,231,.92);
+      -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+      border-bottom:var(--line) solid var(--ink);
+    }
+    .site-header .wrap{display:flex; align-items:center; justify-content:space-between; gap:20px; height:64px}
+    .typewriter{
+      font-family:"Special Elite", "Courier Prime", "Courier New", Courier, monospace;
+      font-weight:400;
+      letter-spacing:.05em;
+      line-height:1;
+      white-space:nowrap;
+      color:var(--ink);
+    }
+    .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
+    .brand-logo{display:block; height:50px; width:auto}
+    .nav{display:flex; align-items:center; gap:10px}
+    .nav a{
+      position:relative;
+      font-family:var(--mono); font-size:14px;
+      text-decoration:none;
+      padding:6px 8px; border-radius:8px;
+      transition:background .2s ease;
+    }
+    .nav a:hover{background:var(--card)}
+    .nav a + a:not(.nav-cta)::before{
+      content:""; position:absolute; left:-5.5px; top:50%;
+      width:1px; height:14px; transform:translateY(-50%);
+      background:#B9B6AC;
+    }
+    .nav a.nav-cta{border:var(--line) solid var(--ink); background:var(--card); margin-left:8px}
+    .nav a.nav-cta:hover{background:var(--ink); color:var(--card)}
+    .menu-btn{
+      display:none;
+      font-family:var(--mono); font-size:14px;
+      background:var(--card); color:var(--ink);
+      border:var(--line) solid var(--ink); border-radius:8px;
+      padding:6px 14px; cursor:pointer;
+    }
+
+    /* ---------- Hero : la carte de visite ---------- */
+    .hero{margin-top:clamp(16px, 2.5vw, 24px)}
+    .hero-top{
+      position:relative;
+      display:flex; align-items:center; justify-content:center;
+      padding-inline:var(--pad);
+      height:clamp(72px, 8vw, 96px);
+      border-bottom:var(--line) solid var(--ink);
+    }
+    .hero-title{font-size:clamp(24px, 3.8vw, 44px)}
+    .hero-main{
+      padding:clamp(44px, 5.5vw, 64px) var(--pad) clamp(32px, 4vw, 48px);
+      text-align:center;
+    }
+    h1{
+      margin:0 auto;
+      max-width:15ch;
+      font-family:var(--display);
+      font-weight:500;
+      font-size:clamp(38px, 4.6vw, 54px);
+      line-height:1.02;
+      letter-spacing:-.035em;
+      text-wrap:balance;
+    }
+    .lede{
+      margin:18px auto 0;
+      max-width:34em;
+      color:var(--muted);
+      font-size:17px;
+    }
+    .card-row > *{
+      display:flex; align-items:center; justify-content:center;
+      min-height:48px; padding:8px 16px;
+      text-align:center; text-decoration:none;
+      font-family:var(--mono); font-size:clamp(13.5px, 1.2vw, 15px);
+      transition:background .2s ease;
+    }
+    .card-row a:hover{background:var(--hover)}
+
+    /* ---------- Sections ---------- */
+    section.block{margin-top:clamp(48px, 7vw, 80px)}
+    .block-head{
+      display:flex; align-items:baseline; justify-content:space-between; gap:8px 24px; flex-wrap:wrap;
+      padding:22px var(--pad) 20px;
+      border-bottom:var(--line) solid var(--ink);
+    }
+    h2{
+      margin:0;
+      font-family:var(--display);
+      font-weight:500;
+      font-size:clamp(26px, 3.1vw, 36px);
+      line-height:1.08;
+      letter-spacing:-.03em;
+      text-wrap:balance;
+    }
+    .block-head .mono{font-size:14px; color:var(--muted)}
+    h3{
+      margin:0 0 8px;
+      font-family:var(--display);
+      font-weight:600;
+      font-size:19px;
+      line-height:1.25;
+      letter-spacing:-.015em;
+    }
+    .cell{padding:var(--pad)}
+    .muted{color:var(--muted)}
+
+    /* Intervieweuses */
+    .person-card{margin-top:clamp(24px, 3.5vw, 40px)}
+    .person{grid-template-columns:3fr 7fr}
+    .person-photo{position:relative; overflow:hidden}
+    .photo-sophie{transform:scale(1.3); transform-origin:46% 45%}
+    .person-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:45% 50%}
+    .person-name{margin:0; padding:var(--pad) var(--pad) 0; font-weight:500; font-size:clamp(28px, 3.1vw, 36px); line-height:1.08; letter-spacing:-.03em}
+    .person-intro{font-family:var(--display); font-size:clamp(17px, 1.5vw, 19px); line-height:1.45; letter-spacing:-.01em; padding:8px var(--pad) var(--pad)}
+    .timeline{list-style:none; margin:0; padding:0}
+    .timeline li{
+      display:grid; grid-template-columns:40px 1fr; gap:12px;
+      padding:16px var(--pad);
+      font-size:15px; line-height:1.5;
+      border-top:var(--line) solid var(--ink);
+    }
+    .timeline .year{font-family:var(--mono); font-weight:500; padding-top:1px}
+
+    /* Formats */
+    .format{display:flex; flex-direction:column; gap:12px; padding:var(--pad)}
+    .format > p{color:var(--muted)}
+    .example{margin-top:auto; padding-top:8px; display:flex; flex-direction:column; gap:12px}
+    .example blockquote{
+      margin:0;
+      padding:14px 16px;
+      background:var(--hover);
+      border-radius:8px;
+      font-size:15px; line-height:1.55;
+    }
+    .listen{font-family:var(--mono); font-size:13px; display:flex; align-items:center; gap:8px}
+    .listen::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--accent)}
+    .format iframe{display:block; width:100%; height:200px; border:0; border-radius:8px}
+
+    /* Étapes */
+    .step{
+      display:grid; grid-template-columns:56px minmax(0, 5fr) minmax(0, 7fr);
+      gap:20px; align-items:start;
+      padding:24px var(--pad);
+    }
+    .step + .step{border-top:var(--line) solid var(--ink)}
+    .step-num{font-family:var(--mono); font-size:18px; padding-top:1px}
+    .step h3{margin:0}
+    .step p{color:var(--muted)}
+    .note{padding:16px var(--pad); background:var(--hover); border-top:var(--line) solid var(--ink); font-size:15px}
+    .note .mono{margin-right:6px}
+
+    /* Forfaits */
+    .intro-row{padding:18px var(--pad); color:var(--muted); border-bottom:var(--line) solid var(--ink)}
+    .phase{padding:var(--pad)}
+    .phase h3{margin-bottom:16px}
+    .phase-item + .phase-item{margin-top:16px; padding-top:16px; border-top:1px dashed #BDBAB0}
+    .phase-item strong{font-weight:600; display:block}
+    .phase-item p{color:var(--muted)}
+    .duration{font-family:var(--mono); font-size:13px; margin-top:8px; display:inline-block; border:1px solid var(--ink); padding:2px 8px; border-radius:20px}
+    .price{
+      display:grid; grid-template-columns:7fr 5fr; gap:var(--line);
+      background:var(--ink); border-top:var(--line) solid var(--ink);
+    }
+    .price > *{background:var(--card); padding:var(--pad)}
+    .price .from{display:flex; flex-direction:column; justify-content:center; gap:2px}
+    .price .from .mono{font-size:14px; color:var(--muted)}
+    .price .from strong{font-family:var(--display); font-weight:500; font-size:14px; line-height:1.4}
+
+    /* Contact */
+    .contact-main{padding:clamp(40px, 6vw, 64px) var(--pad); text-align:center}
+    .contact-links{grid-template-columns:3fr 2fr 2fr}
+    .contact-main h2{font-size:clamp(32px, 4.6vw, 54px)}
+    .contact-main p{max-width:34em; margin:16px auto 28px; color:var(--muted)}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      font-family:var(--mono); font-size:16px;
+      text-decoration:none;
+      background:var(--ink); color:var(--card);
+      padding:12px 22px; border-radius:10px;
+      transition:background .2s ease;
+    }
+    .btn:hover{background:#33322E}
+
+    /* Pied de page */
+    .site-footer{
+      margin-top:56px; padding-block:24px 36px;
+      border-top:var(--line) solid var(--ink);
+      font-family:var(--mono); font-size:13px; color:var(--muted);
+    }
+    .site-footer .wrap{display:flex; justify-content:space-between; gap:8px 28px; flex-wrap:wrap}
+    .site-footer strong{color:var(--ink); font-weight:500}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px){
+      .menu-btn{display:block}
+      .nav{
+        position:absolute; top:100%; left:0; right:0;
+        flex-direction:column; align-items:stretch; gap:0;
+        background:var(--ground);
+        border-bottom:var(--line) solid var(--ink);
+        padding:4px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
+      }
+      .nav:not(.open){display:none}
+      .nav a{padding:12px 4px; border-radius:0; border-bottom:1px solid #D3D1C9}
+      .nav a + a:not(.nav-cta)::before{display:none}
+      .nav a.nav-cta{margin:12px 0 0; text-align:center; border-radius:10px}
+    }
+    @media (max-width: 860px){
+      .cols-3{grid-template-columns:1fr}
+      .person{grid-template-columns:1fr}
+      .person-photo img{position:static; height:auto; aspect-ratio:4/5; object-position:center 60%}
+      .step{grid-template-columns:44px 1fr}
+      .step p{grid-column:2}
+      .price{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      .site-header .wrap{height:58px}
+      .brand-logo{height:42px}
+      .card-row, .contact-links{grid-template-columns:1fr}
+      .card-row > *{min-height:52px}
+      .timeline li{grid-template-columns:1fr; gap:4px}
+      .step{grid-template-columns:1fr; gap:6px}
+      .step p{grid-column:auto}
+    }
+  </style>
+</head>
+<body>
+<main class="wrap" style="max-width:760px; padding-top:40px">
+  <p style="margin-bottom:20px"><a href="index.html">← Retour au site</a></p>
+  <article class="card" style="padding:var(--pad)">
+    <h1 style="font-family:var(--display); margin:0 0 24px">Mentions légales</h1>
+
+    <h2 style="font-family:var(--display); font-size:20px">Éditeur du site</h2>
+    <p>Sophie Hasson, entrepreneur individuel (EI)<br>
+    Nom commercial : Les Nouvelles Cassettes<br>
+    12 rue Paul de Kock, 75019 Paris<br>
+    Téléphone : <a href="tel:+33670912191">06 70 91 21 91</a><br>
+    E-mail : <a href="mailto:contact@lesnouvellescassettes.fr">contact@lesnouvellescassettes.fr</a><br>
+    SIREN : 880 561 881, immatriculation au Registre national des entreprises (RNE)<br>
+    TVA non applicable</p>
+
+    <h2 style="font-family:var(--display); font-size:20px; margin-top:28px">Directrice de la publication</h2>
+    <p>Sophie Hasson</p>
+
+    <h2 style="font-family:var(--display); font-size:20px; margin-top:28px">Hébergement</h2>
+    <p>GitHub, Inc. (GitHub Pages)<br>
+    88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis<br>
+    Téléphone : +1 877 448 4820</p>
+  </article>
+</main>
+</body>
+</html>
