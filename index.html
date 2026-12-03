@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Les Nouvelles Cassettes · Votre histoire familiale, contée par ceux qui l'ont vécue</title>
-  <meta name="description" content="Les Nouvelles Cassettes : des podcasts familiaux réalisés sur mesure par Sophie Hasson, pour recueillir vos récits et ceux de vos proches." />
+  <meta name="description" content="Les Nouvelles Cassettes : des podcasts familiaux réalisés sur mesure par Sophie Hasson et Constance Hautier, pour recueillir vos récits et ceux de vos proches." />
   <link rel="icon" href="favicon.ico?v=6" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=6" />
@@ -194,7 +194,6 @@
       transition:background .2s ease;
     }
     .card-row a:hover{background:var(--hover)}
-    .card-row .hand{font-size:clamp(19px, 1.8vw, 22px); padding-top:6px}
 
     /* ---------- Sections ---------- */
     section.block{margin-top:clamp(48px, 7vw, 80px)}
@@ -224,14 +223,19 @@
     .cell{padding:var(--pad)}
     .muted{color:var(--muted)}
 
-    /* Sophie */
-    .sophie{grid-template-columns:minmax(180px, 3fr) 9fr}
-    .sophie-photo img{width:100%; height:100%; min-height:240px; object-fit:cover; object-position:center 30%}
-    .sophie-intro{font-family:var(--display); font-size:clamp(17px, 1.5vw, 19px); line-height:1.45; letter-spacing:-.01em; padding:var(--pad)}
+    /* Intervieweuses */
+    .person-card{margin-top:clamp(24px, 3.5vw, 40px)}
+    .person{grid-template-columns:3fr 7fr}
+    .person-photo{position:relative; overflow:hidden}
+    .photo-sophie{transform:scale(1.3); transform-origin:46% 45%}
+    .person-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:45% 50%}
+    .person-name{margin:0; padding:var(--pad) var(--pad) 0; font-weight:500; font-size:clamp(28px, 3.1vw, 36px); line-height:1.08; letter-spacing:-.03em}
+    .person-intro{font-family:var(--display); font-size:clamp(17px, 1.5vw, 19px); line-height:1.45; letter-spacing:-.01em; padding:8px var(--pad) var(--pad)}
     .timeline{list-style:none; margin:0; padding:0}
     .timeline li{
-      display:grid; grid-template-columns:72px 1fr; gap:16px;
-      padding:20px var(--pad);
+      display:grid; grid-template-columns:40px 1fr; gap:12px;
+      padding:16px var(--pad);
+      font-size:15px; line-height:1.5;
       border-top:var(--line) solid var(--ink);
     }
     .timeline .year{font-family:var(--mono); font-weight:500; padding-top:1px}
@@ -283,6 +287,7 @@
 
     /* Contact */
     .contact-main{padding:clamp(40px, 6vw, 64px) var(--pad); text-align:center}
+    .contact-links{grid-template-columns:3fr 2fr 2fr}
     .contact-main h2{font-size:clamp(32px, 4.6vw, 54px)}
     .contact-main p{max-width:34em; margin:16px auto 28px; color:var(--muted)}
     .btn{
@@ -321,8 +326,8 @@
     }
     @media (max-width: 860px){
       .cols-3{grid-template-columns:1fr}
-      .sophie{grid-template-columns:1fr}
-      .sophie-photo img{min-height:0; height:240px}
+      .person{grid-template-columns:1fr}
+      .person-photo img{position:static; height:auto; aspect-ratio:4/5; object-position:center 60%}
       .step{grid-template-columns:44px 1fr}
       .step p{grid-column:2}
       .price{grid-template-columns:1fr}
@@ -330,7 +335,7 @@
     @media (max-width: 560px){
       .site-header .wrap{height:58px}
       .brand-logo{height:42px}
-      .card-row{grid-template-columns:1fr}
+      .card-row, .contact-links{grid-template-columns:1fr}
       .card-row > *{min-height:52px}
       .timeline li{grid-template-columns:1fr; gap:4px}
       .step{grid-template-columns:1fr; gap:6px}
@@ -344,9 +349,9 @@
 <header class="site-header">
   <div class="wrap">
     <a href="#top" class="brand" aria-label="Les Nouvelles Cassettes, retour en haut"><img class="brand-logo" src="assets/logo/LNC_logo.svg" alt="Les Nouvelles Cassettes" width="151" height="50" /></a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">menu</button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="nav" id="mainNav">
-      <a href="#sophie">l'intervieweuse</a>
+      <a href="#intervieweuses">les intervieweuses</a>
       <a href="#recit">le récit sonore</a>
       <a href="#formats">les formats</a>
       <a href="#etapes">les étapes</a>
@@ -366,26 +371,24 @@
       <p class="lede">Des podcasts réalisés sur mesure, pour recueillir vos récits et ceux de vos proches.</p>
     </div>
     <div class="cells cols-2 card-row rule">
-      <div class="hand">Sophie Hasson</div>
-      <a href="tel:+33670912191">+33 6 70 91 21 91</a>
       <a href="mailto:contact@lesnouvellescassettes.fr">contact@lesnouvellescassettes.fr</a>
       <a href="#formats">écouter des extraits ↓</a>
     </div>
   </section>
 
-  <!-- SOPHIE -->
-  <section class="block" id="sophie">
+  <!-- INTERVIEWEUSES -->
+  <section class="block" id="intervieweuses">
     <div class="card">
       <div class="block-head">
-        <h2>Votre intervieweuse<span class="dot" aria-hidden="true"></span></h2>
-        <span class="mono">Sophie Hasson</span>
+        <h2>Vos intervieweuses<span class="dot" aria-hidden="true"></span></h2>
       </div>
-      <div class="cells sophie">
-        <div class="sophie-photo">
-          <img src="assets/sophie_au_micro.jpeg" alt="Sophie Hasson au micro" />
+      <div class="cells person">
+        <div class="person-photo">
+          <img class="photo-sophie" src="assets/sophie_au_micro.jpeg" alt="Sophie Hasson au micro" />
         </div>
         <div>
-          <p class="sophie-intro">Avocate et créatrice sonore, formée aux techniques de narration de la Mezrab Storytelling School d'Amsterdam.</p>
+          <h3 class="person-name">Sophie Hasson</h3>
+          <p class="person-intro">Avocate et créatrice sonore, formée aux techniques de narration de la Mezrab Storytelling School d'Amsterdam.</p>
           <ol class="timeline">
             <li>
               <span class="year">2019</span>
@@ -403,6 +406,35 @@
         </div>
       </div>
     </div>
+    <div class="card person-card">
+      <div class="cells person">
+        <div class="person-photo">
+          <img src="assets/constance_hautier.jpeg" alt="Portrait de Constance Hautier" />
+        </div>
+        <div>
+          <h3 class="person-name">Constance Hautier</h3>
+          <p class="person-intro">Autrice, productrice et réalisatrice de podcasts et de documentaires audio.</p>
+          <ol class="timeline">
+            <li>
+              <span class="year">2020</span>
+              <p>Elle se forme au podcast et s'oriente vers le documentaire sonore. Avec sa première production, <em>The Audio Guide</em>, elle parcourt l'Europe, micro en main, à la rencontre de femmes engagées dans des projets culturels. Elle écrit et réalise également plusieurs productions audio indépendantes, en collaboration avec des professionnel·les du secteur culturel et des médias.</p>
+            </li>
+            <li>
+              <span class="year">2022</span>
+              <p>Elle retrouve un enregistrement de sa grand-mère Marguerite, résistante pendant la Seconde Guerre mondiale. Elle retranscrit son témoignage, mène des recherches et rassemble de nombreuses archives nationales et familiales. De ce travail naît une série documentaire audio qu'elle écrit et réalise, mêlant témoignages, archives sonores et documents familiaux.</p>
+            </li>
+            <li>
+              <span class="year">2024</span>
+              <p>La série <a href="https://auvio.rtbf.be/emission/marguerite-la-voix-d-une-resistante-27300" target="_blank" rel="noopener"><em>Marguerite</em></a> est produite et diffusée par la RTBF (La Première) et TV5Monde. Elle donne également lieu à une exposition itinérante présentée en Belgique pendant un an.</p>
+            </li>
+            <li>
+              <span class="year">2026</span>
+              <p>Elle met son savoir-faire au service des <em>Nouvelles Cassettes</em>, aux côtés de Sophie.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- RÉCIT SONORE -->
@@ -414,7 +446,7 @@
       <div class="cells cols-3">
         <div class="cell">
           <h3>Des interviews guidées</h3>
-          <p class="muted">Je guide chaque entretien en m'adaptant au rythme de chacun, pour faire émerger les souvenirs et les récits.</p>
+          <p class="muted">Nous guidons chaque entretien en nous adaptant au rythme de chacun, pour faire émerger les souvenirs et les récits.</p>
         </div>
         <div class="cell">
           <h3>Des podcasts sur mesure</h3>
@@ -556,11 +588,10 @@
         <p>Parlez-moi de vos envies. Je reviendrai vers vous rapidement pour répondre à vos questions, établir un devis et vous transmettre les informations sur les prochaines étapes.</p>
         <a class="btn" href="mailto:contact@lesnouvellescassettes.fr">écrire un mail →</a>
       </div>
-      <div class="cells cols-2 card-row rule">
-        <div class="hand">Sophie Hasson</div>
-        <a href="tel:+33670912191">+33 6 70 91 21 91</a>
+      <div class="cells card-row contact-links rule">
         <a href="mailto:contact@lesnouvellescassettes.fr">contact@lesnouvellescassettes.fr</a>
         <a href="https://lesnouvellescassettes.fr">lesnouvellescassettes.fr</a>
+        <a href="https://www.linkedin.com/company/les-nouvelles-cassettes" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
     </div>
   </section>
@@ -579,11 +610,11 @@
   (function(){
     var btn = document.getElementById('menuBtn');
     var nav = document.getElementById('mainNav');
-    function close(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent = 'menu'; }
+    function close(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent = 'Menu'; }
     btn.addEventListener('click', function(){
       var open = nav.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.textContent = open ? 'fermer' : 'menu';
+      btn.textContent = open ? 'Fermer' : 'Menu';
     });
     nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
     document.addEventListener('click', function(e){
