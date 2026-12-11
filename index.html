@@ -11,7 +11,7 @@
   <link rel="apple-touch-icon" href="assets/favicon-180.png?v=6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&family=Shadows+Into+Light+Two&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400;500&family=Shadows+Into+Light+Two&family=Special+Elite&display=swap" rel="stylesheet" />
   <style>
     /* Le site est la carte de visite dépliée : chaque bloc est une carte blanche
        à coins arrondis, découpée en cases par des filets noirs. */
@@ -277,7 +277,8 @@
     .phase-item strong{font-weight:600; display:block}
     .phase-item p{color:var(--muted)}
     .duration{font-family:var(--mono); font-size:13px; margin-top:8px; display:inline-block; border:1px solid var(--ink); padding:2px 8px; border-radius:20px}
-    .duration .half{font-weight:400; letter-spacing:-.02em; white-space:nowrap}
+    .duration .half,.duration .half sup,.duration .half sub{font-weight:300; font-synthesis:none}
+    .duration .half{letter-spacing:-.02em; white-space:nowrap}
     .duration .half sup,.duration .half sub{font-size:.85em; line-height:0; position:relative; vertical-align:baseline}
     .duration .half sup{top:-.35em}.duration .half sub{top:.15em}
     .price{
