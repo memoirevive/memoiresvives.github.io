@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Les Nouvelles Cassettes · Votre histoire familiale, contée par ceux qui l'ont vécue</title>
+  <title>Les Nouvelles Cassettes · Vos histoires à portée de voix</title>
   <meta name="description" content="Les Nouvelles Cassettes : des podcasts familiaux réalisés sur mesure par Sophie Hasson et Constance Hautier, pour recueillir vos récits et ceux de vos proches." />
   <link rel="icon" href="favicon.ico?v=6" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6" />
@@ -184,7 +184,7 @@
       margin:18px auto 0;
       max-width:34em;
       color:var(--muted);
-      font-size:17px;
+      font-size:21px;
     }
     .card-row > *{
       display:flex; align-items:center; justify-content:center;
@@ -276,6 +276,9 @@
     .phase-item strong{font-weight:600; display:block}
     .phase-item p{color:var(--muted)}
     .duration{font-family:var(--mono); font-size:13px; margin-top:8px; display:inline-block; border:1px solid var(--ink); padding:2px 8px; border-radius:20px}
+    .duration .half{font-weight:600; letter-spacing:-.02em; white-space:nowrap}
+    .duration .half sup,.duration .half sub{font-size:.85em; line-height:0; position:relative; vertical-align:baseline}
+    .duration .half sup{top:-.35em}.duration .half sub{top:.15em}
     .price{
       display:grid; grid-template-columns:7fr 5fr; gap:var(--line);
       background:var(--ink); border-top:var(--line) solid var(--ink);
@@ -367,7 +370,7 @@
   <section class="card hero" aria-label="Les Nouvelles Cassettes">
     <div class="hero-top"><span class="hero-title typewriter" aria-hidden="true">Les Nouvelles Cassettes</span></div>
     <div class="hero-main">
-      <h1>Votre histoire familiale, contée par ceux qui l'ont vécue<span class="dot" aria-hidden="true"></span></h1>
+      <h1>Vos histoires<br>à portée de voix<span class="dot" aria-hidden="true"></span></h1>
       <p class="lede">Des podcasts réalisés sur mesure, pour recueillir vos récits et ceux de vos proches.</p>
     </div>
     <div class="cells cols-2 card-row rule">
@@ -545,7 +548,7 @@
           <div class="phase-item">
             <strong>Entretien de rencontre</strong>
             <p>Préparation et interview</p>
-            <span class="duration">½ à 2 jours par série</span>
+            <span class="duration"><span class="half" aria-label="un demi"><sup>1</sup>/<sub>2</sub></span> à 2 jours par série</span>
           </div>
         </div>
         <div class="phase">
@@ -553,7 +556,7 @@
           <div class="phase-item">
             <strong>Dérushage</strong>
             <p>Suppression des silences, hésitations et mots parasites.</p>
-            <span class="duration">½ à 1 jour par épisode</span>
+            <span class="duration"><span class="half" aria-label="un demi"><sup>1</sup>/<sub>2</sub></span> à 1 jour par épisode</span>
           </div>
           <div class="phase-item">
             <strong>Montage &amp; habillage</strong>
@@ -566,7 +569,7 @@
           <div class="phase-item">
             <strong>Livraison &amp; partage</strong>
             <p>Création du site privé, liens de téléchargement</p>
-            <span class="duration">½ à 1 jour par série</span>
+            <span class="duration"><span class="half" aria-label="un demi"><sup>1</sup>/<sub>2</sub></span> à 1 jour par série</span>
           </div>
         </div>
       </div>
