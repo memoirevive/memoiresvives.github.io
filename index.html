@@ -222,6 +222,7 @@
     }
     .cell{padding:var(--pad)}
     .muted{color:var(--muted)}
+    .cell p + p{margin-top:12px}
 
     /* Intervieweuses */
     .person-card{margin-top:clamp(24px, 3.5vw, 40px)}
@@ -276,7 +277,7 @@
     .phase-item strong{font-weight:600; display:block}
     .phase-item p{color:var(--muted)}
     .duration{font-family:var(--mono); font-size:13px; margin-top:8px; display:inline-block; border:1px solid var(--ink); padding:2px 8px; border-radius:20px}
-    .duration .half{font-weight:600; letter-spacing:-.02em; white-space:nowrap}
+    .duration .half{font-weight:400; letter-spacing:-.02em; white-space:nowrap}
     .duration .half sup,.duration .half sub{font-size:.85em; line-height:0; position:relative; vertical-align:baseline}
     .duration .half sup{top:-.35em}.duration .half sub{top:.15em}
     .price{
@@ -354,8 +355,8 @@
     <a href="#top" class="brand" aria-label="Les Nouvelles Cassettes, retour en haut"><img class="brand-logo" src="assets/logo/LNC_logo.svg" alt="Les Nouvelles Cassettes" width="151" height="50" /></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
     <nav class="nav" id="mainNav">
+      <a href="#recit">votre récit sonore</a>
       <a href="#intervieweuses">les intervieweuses</a>
-      <a href="#recit">le récit sonore</a>
       <a href="#formats">les formats</a>
       <a href="#etapes">les étapes</a>
       <a href="#forfaits">les forfaits</a>
@@ -371,11 +372,35 @@
     <div class="hero-top"><span class="hero-title typewriter" aria-hidden="true">Les Nouvelles Cassettes</span></div>
     <div class="hero-main">
       <h1>Vos histoires<br>à portée de voix<span class="dot" aria-hidden="true"></span></h1>
-      <p class="lede">Des podcasts réalisés sur mesure, pour recueillir vos récits et ceux de vos proches.</p>
+      <p class="lede">Des podcasts réalisés sur mesure,<br>pour recueillir vos récits et ceux de vos proches.</p>
     </div>
     <div class="cells cols-2 card-row rule">
       <a href="mailto:contact@lesnouvellescassettes.fr">contact@lesnouvellescassettes.fr</a>
       <a href="#formats">écouter des extraits ↓</a>
+    </div>
+  </section>
+
+  <!-- RÉCIT SONORE -->
+  <section class="block" id="recit">
+    <div class="card">
+      <div class="block-head">
+        <h2>Votre récit sonore<span class="dot" aria-hidden="true"></span></h2>
+      </div>
+      <div class="cells cols-3">
+        <div class="cell">
+          <h3>Des interviews guidées</h3>
+          <p class="muted">Nous guidons chaque entretien en nous adaptant au rythme de chacun, pour faire émerger les souvenirs et les récits.</p>
+        </div>
+        <div class="cell">
+          <h3>Des podcasts sur mesure</h3>
+          <p class="muted">Durée, découpage, ambiance sonore : chaque podcast est conçu pour s'adapter aux particularités de l'histoire racontée.</p>
+        </div>
+        <div class="cell">
+          <h3>Une véritable histoire</h3>
+          <p class="muted">Les questions s'effacent au montage. Seule la voix reste, portée par un habillage sonore sur mesure qui rythme et met en valeur le récit.</p>
+          <p class="muted">À (ré)écouter, à partager avec ses proches, et à conserver pour les générations futures.</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -435,29 +460,6 @@
               <p>Elle met son savoir-faire au service des <em>Nouvelles Cassettes</em>, aux côtés de Sophie.</p>
             </li>
           </ol>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- RÉCIT SONORE -->
-  <section class="block" id="recit">
-    <div class="card">
-      <div class="block-head">
-        <h2>Votre récit sonore<span class="dot" aria-hidden="true"></span></h2>
-      </div>
-      <div class="cells cols-3">
-        <div class="cell">
-          <h3>Des interviews guidées</h3>
-          <p class="muted">Nous guidons chaque entretien en nous adaptant au rythme de chacun, pour faire émerger les souvenirs et les récits.</p>
-        </div>
-        <div class="cell">
-          <h3>Des podcasts sur mesure</h3>
-          <p class="muted">Durée, découpage, ambiance sonore : chaque podcast est conçu pour s'adapter aux particularités de l'histoire racontée.</p>
-        </div>
-        <div class="cell">
-          <h3>Une véritable histoire</h3>
-          <p class="muted">Les questions s'effacent au montage. Seule la voix reste, portée par un habillage sonore sur mesure qui rythme et met en valeur le récit.</p>
         </div>
       </div>
     </div>
