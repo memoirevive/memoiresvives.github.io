@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="../assets/favicon-180.png?v=6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@300;400;500&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Shadows+Into+Light+Two&family=Special+Elite&display=swap" rel="stylesheet" />
   <style>
     /* Le site est la carte de visite dépliée : chaque bloc est une carte blanche
        à coins arrondis, découpée en cases par des filets noirs. */
@@ -30,7 +30,7 @@
 
       --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
       --text:    "Inter", "Helvetica Neue", Arial, sans-serif;
-      --mono:    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+      --mono:    "DM Mono", "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
       --hand:    "Shadows Into Light Two", "Segoe Print", "Bradley Hand", cursive;
 
       --line: 1.5px;
@@ -127,7 +127,7 @@
     }
     .site-header .wrap{display:flex; align-items:center; justify-content:space-between; gap:20px; height:64px}
     .typewriter{
-      font-family:"IBM Plex Mono", "Courier New", Courier, monospace;
+      font-family:"Special Elite", "Courier Prime", "Courier New", Courier, monospace;
       font-weight:400;
       letter-spacing:.05em;
       line-height:1;
@@ -135,10 +135,7 @@
       color:var(--ink);
     }
     .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); flex-shrink:0}
-    .brand-symbol{display:block; height:40px; width:auto}
-    .brand-name{display:flex; flex-direction:column; gap:3px; line-height:1}
-    .brand-ru{font-family:var(--mono); font-weight:500; font-size:21px; letter-spacing:-.01em; white-space:nowrap}
-    .brand-fr{font-family:var(--mono); font-size:11px; color:var(--muted); white-space:nowrap}
+    .brand-logo{display:block; height:50px; width:auto}
     .nav{display:flex; align-items:center; gap:8px}
     .nav a{
       position:relative;
@@ -209,7 +206,6 @@
     .card-row a:hover{background:var(--hover)}
 
     .hero-top.has-sub{flex-direction:column; gap:10px; height:auto; padding-block:clamp(16px, 2vw, 22px)}
-    .hero-title{font-weight:500; letter-spacing:-.01em}
     .hero-sub{font-family:var(--mono); font-size:clamp(13px, 1.3vw, 15px); color:var(--muted); line-height:1}
 
     /* ---------- Sections ---------- */
@@ -359,8 +355,7 @@
     }
     @media (max-width: 560px){
       .site-header .wrap{height:58px}
-      .brand-symbol{height:34px}
-      .brand-ru{font-size:18px}
+      .brand-logo{height:42px}
       .card-row, .contact-links{grid-template-columns:1fr}
       .card-row > *{min-height:52px}
       .timeline li{grid-template-columns:1fr; gap:4px}
@@ -374,7 +369,7 @@
 
 <header class="site-header">
   <div class="wrap">
-    <a href="#top" class="brand" aria-label="Новые кассеты, наверх"><img class="brand-symbol" src="../assets/logo/LNC_symbole.png" alt="" width="64" height="40" /><span class="brand-name"><span class="brand-ru">Новые кассеты</span><span class="brand-fr" lang="fr">Les Nouvelles Cassettes</span></span></a>
+    <a href="#top" class="brand" aria-label="Новые кассеты, наверх"><img class="brand-logo" src="../assets/logo/LNC_logo.png" alt="Les Nouvelles Cassettes" width="169" height="50" /></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" data-close="Закрыть">Меню</button>
     <nav class="nav" id="mainNav">
       <a href="#recit">о подкастах</a>
@@ -394,7 +389,7 @@
 
   <!-- HERO : la carte de visite -->
   <section class="card hero" aria-label="Новые кассеты">
-    <div class="hero-top has-sub"><span class="hero-title typewriter">Новые кассеты</span><span class="hero-sub" lang="fr">Les Nouvelles Cassettes</span></div>
+    <div class="hero-top has-sub"><span class="hero-title typewriter" lang="fr">Les Nouvelles Cassettes</span><span class="hero-sub">Новые кассеты</span></div>
     <div class="hero-main">
       <h1>Любимые голоса и их истории<span class="dot" aria-hidden="true"></span></h1>
       <p class="lede">Приватные подкасты по индивидуальному заказу, в которых звучат ваши истории и истории ваших близких.</p>
@@ -441,7 +436,7 @@
         </div>
         <div>
           <h3 class="person-name">Софи Хассон (Sophie Hasson)</h3>
-          <p class="person-intro">Автор подкастов, в прошлом адвокат. Изучала искусство рассказа в Mezrab Storytelling School в Амстердаме. Проводит интервью на русском, французском и английском языках.</p>
+          <p class="person-intro">Автор подкастов, в прошлом адвокат. Изучала искусство рассказа в Mezrab Storytelling School в Амстердаме.<br>Проводит интервью на русском, французском и английском языках.</p>
           <ol class="timeline">
             <li>
               <span class="year">2019</span>
