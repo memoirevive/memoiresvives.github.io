@@ -302,7 +302,11 @@
 
     /* Contact */
     .contact-main{padding:clamp(40px, 6vw, 64px) var(--pad); text-align:center}
-    .contact-links{grid-template-columns:3fr 2fr 2fr}
+    /* Les trois cases passent l'une sous l'autre dès que la carte fait moins de 800px,
+       largeur à partir de laquelle le texte ne tient plus dans sa case. */
+    .contact-links{display:flex; flex-wrap:wrap}
+    .contact-links > *{flex:2 1 calc((800px - 100%) * 999); white-space:nowrap}
+    .contact-links > :first-child{flex-grow:3}
     .contact-main h2{font-size:clamp(32px, 4.6vw, 54px)}
     .contact-main p{max-width:34em; margin:16px auto 28px; color:var(--muted)}
     .btn{
