@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Les Nouvelles Cassettes · Vos histoires à portée de voix</title>
   <meta name="description" content="Les Nouvelles Cassettes : des podcasts familiaux réalisés sur mesure par Sophie Hasson et Constance Hautier, pour recueillir vos récits et ceux de vos proches." />
+  <link rel="alternate" hreflang="fr" href="https://lesnouvellescassettes.fr/" />
+  <link rel="alternate" hreflang="en" href="https://lesnouvellescassettes.fr/en/" />
+  <link rel="alternate" hreflang="ru" href="https://lesnouvellescassettes.fr/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://lesnouvellescassettes.fr/" />
   <link rel="icon" href="favicon.ico?v=6" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=6" />
   <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png?v=6" />
@@ -130,19 +134,19 @@
       white-space:nowrap;
       color:var(--ink);
     }
-    .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink)}
+    .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); flex-shrink:0}
     .brand-logo{display:block; height:50px; width:auto}
-    .nav{display:flex; align-items:center; gap:10px}
+    .nav{display:flex; align-items:center; gap:8px}
     .nav a{
       position:relative;
       font-family:var(--mono); font-size:14px;
       text-decoration:none;
-      padding:6px 8px; border-radius:8px;
+      padding:6px 8px; border-radius:8px; white-space:nowrap;
       transition:background .2s ease;
     }
     .nav a:hover{background:var(--card)}
     .nav a + a:not(.nav-cta)::before{
-      content:""; position:absolute; left:-5.5px; top:50%;
+      content:""; position:absolute; left:-4.5px; top:50%;
       width:1px; height:14px; transform:translateY(-50%);
       background:#B9B6AC;
     }
@@ -155,6 +159,12 @@
       border:var(--line) solid var(--ink); border-radius:8px;
       padding:6px 14px; cursor:pointer;
     }
+    /* Sélecteur de langue */
+    .lang{display:flex; align-items:center; font-family:var(--mono); font-size:13px}
+    .lang .sep{color:#B9B6AC}
+    .nav .lang a{padding:5px 4px}
+    .nav .lang a[aria-current="page"]{background:var(--ink); color:var(--card); text-decoration:none}
+    .nav .lang a:not([aria-current]){text-decoration:underline; text-decoration-color:#B9B6AC; text-underline-offset:3px}
 
     /* ---------- Hero : la carte de visite ---------- */
     .hero{margin-top:clamp(16px, 2.5vw, 24px)}
@@ -328,6 +338,9 @@
       .nav a{padding:12px 4px; border-radius:0; border-bottom:1px solid #D3D1C9}
       .nav a + a:not(.nav-cta)::before{display:none}
       .nav a.nav-cta{margin:12px 0 0; text-align:center; border-radius:10px}
+      .lang{margin:12px 0 0; justify-content:center; gap:10px; font-size:15px}
+      .lang .sep{display:none}
+      .nav .lang a{flex:1; max-width:96px; min-height:44px; display:flex; align-items:center; justify-content:center; padding:8px; border:var(--line) solid var(--ink); border-radius:10px; background:var(--card)}
     }
     @media (max-width: 860px){
       .cols-3{grid-template-columns:1fr}
@@ -354,7 +367,7 @@
 <header class="site-header">
   <div class="wrap">
     <a href="#top" class="brand" aria-label="Les Nouvelles Cassettes, retour en haut"><img class="brand-logo" src="assets/logo/LNC_logo.png" alt="Les Nouvelles Cassettes" width="169" height="50" /></a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav">Menu</button>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" data-close="Fermer">Menu</button>
     <nav class="nav" id="mainNav">
       <a href="#recit">votre récit sonore</a>
       <a href="#intervieweuses">les intervieweuses</a>
@@ -362,6 +375,9 @@
       <a href="#etapes">les étapes</a>
       <a href="#forfaits">les forfaits</a>
       <a href="#contact" class="nav-cta">contact</a>
+      <div class="lang" role="group" aria-label="Langue · Language · Язык">
+        <a href="./" lang="fr" hreflang="fr" aria-current="page">FR</a><span class="sep" aria-hidden="true">·</span><a href="en/" lang="en" hreflang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="ru/" lang="ru" hreflang="ru">RU</a>
+      </div>
     </nav>
   </div>
 </header>
@@ -417,15 +433,15 @@
         </div>
         <div>
           <h3 class="person-name">Sophie Hasson</h3>
-          <p class="person-intro">Avocate et créatrice sonore, formée aux techniques de narration de la Mezrab Storytelling School d'Amsterdam.</p>
+          <p class="person-intro">Ancienne avocate et créatrice sonore, formée aux techniques de narration de la Mezrab Storytelling School d'Amsterdam. Elle mène les entretiens en français, en anglais et en russe.</p>
           <ol class="timeline">
             <li>
               <span class="year">2019</span>
-              <p>À l'issue de ses études de droit, elle crée un podcast dans lequel elle a interviewé plus de cinquante personnes. Elle a produit 48 épisodes qui cumulent plus d'un million d'écoutes.</p>
+              <p>À l'issue de ses études de droit, elle crée un podcast dans lequel elle a interviewé plus de cinquante personnes. De 2019 à 2024, elle a produit 48 épisodes, qui cumulent plus d'un million d'écoutes.</p>
             </li>
             <li>
               <span class="year">2024</span>
-              <p>Elle décide de tourner son micro vers ses proches. Elle enregistre d'abord ses parents, puis se rend aux États-Unis pour interviewer ses grands-parents. En retraçant leur vie, elle découvre leur histoire et celle de leurs ancêtres : des souvenirs insoupçonnés et des détails qu'elle n'aurait jamais connus autrement.</p>
+              <p>Elle décide de tourner son micro vers ses proches. Elle enregistre d'abord ses parents, puis se rend aux États-Unis pour interviewer ses grands-parents russes. En retraçant leur vie, elle découvre leur histoire et celle de leurs ancêtres : des souvenirs insoupçonnés et des détails qu'elle n'aurait jamais connus autrement.</p>
             </li>
             <li>
               <span class="year">2025</span>
@@ -442,7 +458,7 @@
         </div>
         <div>
           <h3 class="person-name">Constance Hautier</h3>
-          <p class="person-intro">Autrice, productrice et réalisatrice de podcasts et de documentaires audio.</p>
+          <p class="person-intro">Autrice, productrice et réalisatrice de podcasts et de documentaires audio. Elle mène les entretiens en français et en anglais.</p>
           <ol class="timeline">
             <li>
               <span class="year">2020</span>
@@ -616,11 +632,12 @@
   (function(){
     var btn = document.getElementById('menuBtn');
     var nav = document.getElementById('mainNav');
-    function close(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent = 'Menu'; }
+    var label = btn.textContent, labelClose = btn.getAttribute('data-close');
+    function close(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent = label; }
     btn.addEventListener('click', function(){
       var open = nav.classList.toggle('open');
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.textContent = open ? 'Fermer' : 'Menu';
+      btn.textContent = open ? labelClose : label;
     });
     nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
     document.addEventListener('click', function(e){

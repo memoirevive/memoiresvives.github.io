@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Новые кассеты (Les Nouvelles Cassettes) · Любимые голоса и их истории</title>
+  <meta name="description" content="«Новые кассеты»: подкасты о вас и ваших близких. Софи Хассон записывает истории, которые хочется сохранить и переслушивать." />
+  <link rel="alternate" hreflang="fr" href="https://lesnouvellescassettes.fr/" />
+  <link rel="alternate" hreflang="en" href="https://lesnouvellescassettes.fr/en/" />
+  <link rel="alternate" hreflang="ru" href="https://lesnouvellescassettes.fr/ru/" />
+  <link rel="alternate" hreflang="x-default" href="https://lesnouvellescassettes.fr/" />
+  <link rel="icon" href="../favicon.ico?v=6" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=6" />
+  <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png?v=6" />
+  <link rel="apple-touch-icon" href="../assets/favicon-180.png?v=6" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@300;400;500&family=Shadows+Into+Light+Two&display=swap" rel="stylesheet" />
+  <style>
+    /* Le site est la carte de visite dépliée : chaque bloc est une carte blanche
+       à coins arrondis, découpée en cases par des filets noirs. */
+    :root{
+      --ground: #EDECE7;   /* fond de page, gris chaud très léger */
+      --card:   #FFFFFF;   /* la carte */
+      --ink:    #111111;   /* texte et filets */
+      --muted:  #57554F;   /* texte secondaire */
+      --tape:   #E7E3D0;   /* ruban adhésif */
+      --hover:  #F4F3EF;   /* survol des cases */
+      --accent: #FF4316;   /* le point orange */
+
+      --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+      --text:    "Inter", "Helvetica Neue", Arial, sans-serif;
+      --mono:    "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+      --hand:    "Shadows Into Light Two", "Segoe Print", "Bradley Hand", cursive;
+
+      --line: 1.5px;
+      --radius: 14px;
+      --maxw: 1080px;
+      --pad: clamp(20px, 3vw, 32px);
+      color-scheme: light;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth; scroll-padding-top:80px}
+    @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+    body{
+      margin:0;
+      font-family:var(--text);
+      font-size:16px;
+      line-height:1.6;
+      color:var(--ink);
+      background:var(--ground);
+      -webkit-font-smoothing:antialiased;
+    }
+    img{max-width:100%; display:block}
+    a{color:inherit}
+    p{margin:0}
+    :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:4px}
+
+    .wrap{
+      max-width:var(--maxw); margin:0 auto;
+      padding-left:max(16px, env(safe-area-inset-left, 0px));
+      padding-right:max(16px, env(safe-area-inset-right, 0px));
+    }
+
+    /* ---------- Briques de la carte ---------- */
+    .card{
+      background:var(--card);
+      border:var(--line) solid var(--ink);
+      border-radius:var(--radius);
+      overflow:hidden;
+    }
+    /* grille à filets : l'écart laisse apparaître la couleur du trait */
+    .cells{display:grid; gap:var(--line); background:var(--ink)}
+    .cells > *{background:var(--card); min-width:0}
+    .cols-2{grid-template-columns:1fr 1fr}
+    .cols-3{grid-template-columns:repeat(3, 1fr)}
+    .rule{border-top:var(--line) solid var(--ink)}
+
+    .dot{
+      display:inline-block;
+      width:.36em; height:.36em;
+      margin-left:.28em;
+      border-radius:50%;
+      background:var(--accent);
+      vertical-align:.08em;
+    }
+    .mono{font-family:var(--mono); letter-spacing:.01em}
+    .hand{font-family:var(--hand); line-height:1; font-weight:400}
+
+    /* Le ruban adhésif : papier translucide, fibres, pli et bords déchirés */
+    .tape{
+      display:inline-block;
+      position:relative;
+      isolation:isolate;
+      padding:.3em 1.15em .22em;
+      font-family:var(--hand);
+      font-weight:400;
+      line-height:1;
+      letter-spacing:.01em;
+      white-space:nowrap;
+      color:#1B1A17;
+      filter:drop-shadow(0 1px 1px rgba(0,0,0,.10)) drop-shadow(0 3px 6px rgba(0,0,0,.06));
+    }
+    .tape::before{
+      content:"";
+      position:absolute; inset:0; z-index:-1;
+      background:
+        linear-gradient(101deg, transparent 63%, rgba(255,255,255,.55) 64.2%, rgba(120,112,86,.10) 65.4%, transparent 67%),
+        linear-gradient(97deg, transparent 21%, rgba(255,255,255,.30) 22%, transparent 24.5%),
+        linear-gradient(180deg, rgba(90,84,60,.07), transparent 18%, transparent 80%, rgba(90,84,60,.09)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='120'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .32' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 .96 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .39 0 0 0 0 .30 0 0 0 .32 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        rgba(229,225,205,.94);
+      clip-path:polygon(1.2% 0, 98.5% 1%, 100% 8%, 98.9% 15%, 99.8% 22%, 98.2% 30%, 99.5% 38%, 98.6% 46%, 100% 54%, 98.4% 62%, 99.6% 70%, 98.1% 78%, 99.4% 86%, 98.7% 93%, 99.6% 100%, 1.6% 99%, .3% 92%, 1.8% 85%, .6% 77%, 2% 69%, .2% 61%, 1.4% 53%, 0 45%, 1.7% 37%, .5% 29%, 2.1% 21%, .4% 13%, 1.5% 6%);
+    }
+
+    /* ---------- En-tête ---------- */
+    body::before{
+      content:""; position:fixed; inset:0 0 auto; z-index:60;
+      height:env(safe-area-inset-top, 0px); background:var(--ground);
+    }
+    .site-header{
+      position:sticky; top:env(safe-area-inset-top, 0px); z-index:50;
+      background:rgba(237,236,231,.92);
+      -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+      border-bottom:var(--line) solid var(--ink);
+    }
+    .site-header .wrap{display:flex; align-items:center; justify-content:space-between; gap:20px; height:64px}
+    .typewriter{
+      font-family:"IBM Plex Mono", "Courier New", Courier, monospace;
+      font-weight:400;
+      letter-spacing:.05em;
+      line-height:1;
+      white-space:nowrap;
+      color:var(--ink);
+    }
+    .brand{display:inline-flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink); flex-shrink:0}
+    .brand-symbol{display:block; height:40px; width:auto}
+    .brand-name{display:flex; flex-direction:column; gap:3px; line-height:1}
+    .brand-ru{font-family:var(--mono); font-weight:500; font-size:21px; letter-spacing:-.01em; white-space:nowrap}
+    .brand-fr{font-family:var(--mono); font-size:11px; color:var(--muted); white-space:nowrap}
+    .nav{display:flex; align-items:center; gap:8px}
+    .nav a{
+      position:relative;
+      font-family:var(--mono); font-size:14px;
+      text-decoration:none;
+      padding:6px 8px; border-radius:8px; white-space:nowrap;
+      transition:background .2s ease;
+    }
+    .nav a:hover{background:var(--card)}
+    .nav a + a:not(.nav-cta)::before{
+      content:""; position:absolute; left:-4.5px; top:50%;
+      width:1px; height:14px; transform:translateY(-50%);
+      background:#B9B6AC;
+    }
+    .nav a.nav-cta{border:var(--line) solid var(--ink); background:var(--card); margin-left:8px}
+    .nav a.nav-cta:hover{background:var(--ink); color:var(--card)}
+    .menu-btn{
+      display:none;
+      font-family:var(--mono); font-size:14px;
+      background:var(--card); color:var(--ink);
+      border:var(--line) solid var(--ink); border-radius:8px;
+      padding:6px 14px; cursor:pointer;
+    }
+    /* Sélecteur de langue */
+    .lang{display:flex; align-items:center; font-family:var(--mono); font-size:13px}
+    .lang .sep{color:#B9B6AC}
+    .nav .lang a{padding:5px 4px}
+    .nav .lang a[aria-current="page"]{background:var(--ink); color:var(--card); text-decoration:none}
+    .nav .lang a:not([aria-current]){text-decoration:underline; text-decoration-color:#B9B6AC; text-underline-offset:3px}
+
+    /* ---------- Hero : la carte de visite ---------- */
+    .hero{margin-top:clamp(16px, 2.5vw, 24px)}
+    .hero-top{
+      position:relative;
+      display:flex; align-items:center; justify-content:center;
+      padding-inline:var(--pad);
+      height:clamp(72px, 8vw, 96px);
+      border-bottom:var(--line) solid var(--ink);
+    }
+    .hero-title{font-size:clamp(24px, 3.8vw, 44px)}
+    .hero-main{
+      padding:clamp(44px, 5.5vw, 64px) var(--pad) clamp(32px, 4vw, 48px);
+      text-align:center;
+    }
+    h1{
+      margin:0 auto;
+      max-width:15ch;
+      font-family:var(--display);
+      font-weight:500;
+      font-size:clamp(38px, 4.6vw, 54px);
+      line-height:1.02;
+      letter-spacing:-.035em;
+      text-wrap:balance;
+    }
+    .lede{
+      margin:18px auto 0;
+      max-width:34em;
+      color:var(--muted);
+      font-size:21px;
+    }
+    .card-row > *{
+      display:flex; align-items:center; justify-content:center;
+      min-height:48px; padding:8px 16px;
+      text-align:center; text-decoration:none;
+      font-family:var(--mono); font-size:clamp(13.5px, 1.2vw, 15px);
+      transition:background .2s ease;
+    }
+    .card-row a:hover{background:var(--hover)}
+
+    .hero-top.has-sub{flex-direction:column; gap:10px; height:auto; padding-block:clamp(16px, 2vw, 22px)}
+    .hero-title{font-weight:500; letter-spacing:-.01em}
+    .hero-sub{font-family:var(--mono); font-size:clamp(13px, 1.3vw, 15px); color:var(--muted); line-height:1}
+
+    /* ---------- Sections ---------- */
+    section.block{margin-top:clamp(48px, 7vw, 80px)}
+    .block-head{
+      display:flex; align-items:baseline; justify-content:space-between; gap:8px 24px; flex-wrap:wrap;
+      padding:22px var(--pad) 20px;
+      border-bottom:var(--line) solid var(--ink);
+    }
+    h2{
+      margin:0;
+      font-family:var(--display);
+      font-weight:500;
+      font-size:clamp(26px, 3.1vw, 36px);
+      line-height:1.08;
+      letter-spacing:-.03em;
+      text-wrap:balance;
+    }
+    .block-head .mono{font-size:14px; color:var(--muted)}
+    h3{
+      margin:0 0 8px;
+      font-family:var(--display);
+      font-weight:600;
+      font-size:19px;
+      line-height:1.25;
+      letter-spacing:-.015em;
+    }
+    .cell{padding:var(--pad)}
+    .muted{color:var(--muted)}
+    .cell p + p{margin-top:12px}
+
+    /* Intervieweuses */
+    .person-card{margin-top:clamp(24px, 3.5vw, 40px)}
+    .person{grid-template-columns:3fr 7fr}
+    .person-photo{position:relative; overflow:hidden}
+    .photo-sophie{transform:scale(1.3); transform-origin:46% 45%}
+    .person-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:45% 50%}
+    .person-name{margin:0; padding:var(--pad) var(--pad) 0; font-weight:500; font-size:clamp(28px, 3.1vw, 36px); line-height:1.08; letter-spacing:-.03em}
+    .person-intro{font-family:var(--display); font-size:clamp(17px, 1.5vw, 19px); line-height:1.45; letter-spacing:-.01em; padding:8px var(--pad) var(--pad)}
+    .timeline{list-style:none; margin:0; padding:0}
+    .timeline li{
+      display:grid; grid-template-columns:40px 1fr; gap:12px;
+      padding:16px var(--pad);
+      font-size:15px; line-height:1.5;
+      border-top:var(--line) solid var(--ink);
+    }
+    .timeline .year{font-family:var(--mono); font-weight:500; padding-top:1px}
+
+    /* Formats */
+    .format{display:flex; flex-direction:column; gap:12px; padding:var(--pad)}
+    .format > p{color:var(--muted)}
+    .example{margin-top:auto; padding-top:8px; display:flex; flex-direction:column; gap:12px}
+    .example blockquote{
+      margin:0;
+      padding:14px 16px;
+      background:var(--hover);
+      border-radius:8px;
+      font-size:15px; line-height:1.55;
+    }
+    .listen{font-family:var(--mono); font-size:13px; display:flex; align-items:center; gap:8px}
+    .listen::before{content:""; width:8px; height:8px; border-radius:50%; background:var(--accent)}
+    .format iframe{display:block; width:100%; height:200px; border:0; border-radius:8px}
+
+    /* Étapes */
+    .step{
+      display:grid; grid-template-columns:56px minmax(0, 5fr) minmax(0, 7fr);
+      gap:20px; align-items:start;
+      padding:24px var(--pad);
+    }
+    .step + .step{border-top:var(--line) solid var(--ink)}
+    .step-num{font-family:var(--mono); font-size:18px; padding-top:1px}
+    .step h3{margin:0}
+    .step p{color:var(--muted)}
+    .note{padding:16px var(--pad); background:var(--hover); border-top:var(--line) solid var(--ink); font-size:15px}
+    .note .mono{margin-right:6px}
+
+    /* Forfaits */
+    .intro-row{padding:18px var(--pad); color:var(--muted); border-bottom:var(--line) solid var(--ink)}
+    .phase{padding:var(--pad)}
+    .phase h3{margin-bottom:16px}
+    .phase-item + .phase-item{margin-top:16px; padding-top:16px; border-top:1px dashed #BDBAB0}
+    .phase-item strong{font-weight:600; display:block}
+    .phase-item p{color:var(--muted)}
+    .duration{font-family:var(--mono); font-size:13px; margin-top:8px; display:inline-block; border:1px solid var(--ink); padding:2px 8px; border-radius:20px}
+    .duration .half,.duration .half sup,.duration .half sub{font-weight:300; font-synthesis:none}
+    .duration .half{letter-spacing:-.02em; white-space:nowrap}
+    .duration .half sup,.duration .half sub{font-size:.85em; line-height:0; position:relative; vertical-align:baseline}
+    .duration .half sup{top:-.35em}.duration .half sub{top:.15em}
+    .price{
+      display:grid; grid-template-columns:7fr 5fr; gap:var(--line);
+      background:var(--ink); border-top:var(--line) solid var(--ink);
+    }
+    .price > *{background:var(--card); padding:var(--pad)}
+    .price .from{display:flex; flex-direction:column; justify-content:center; gap:2px}
+    .price .from .mono{font-size:14px; color:var(--muted)}
+    .price .from strong{font-family:var(--display); font-weight:500; font-size:14px; line-height:1.4}
+
+    /* Contact */
+    .contact-main{padding:clamp(40px, 6vw, 64px) var(--pad); text-align:center}
+    .contact-links{grid-template-columns:3fr 2fr 2fr}
+    .contact-main h2{font-size:clamp(32px, 4.6vw, 54px)}
+    .contact-main p{max-width:34em; margin:16px auto 28px; color:var(--muted)}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      font-family:var(--mono); font-size:16px;
+      text-decoration:none;
+      background:var(--ink); color:var(--card);
+      padding:12px 22px; border-radius:10px;
+      transition:background .2s ease;
+    }
+    .btn:hover{background:#33322E}
+
+    /* Pied de page */
+    .site-footer{
+      margin-top:56px; padding-block:24px 36px;
+      border-top:var(--line) solid var(--ink);
+      font-family:var(--mono); font-size:13px; color:var(--muted);
+    }
+    .site-footer .wrap{display:flex; justify-content:space-between; gap:8px 28px; flex-wrap:wrap}
+    .site-footer strong{color:var(--ink); font-weight:500}
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px){
+      .menu-btn{display:block}
+      .nav{
+        position:absolute; top:100%; left:0; right:0;
+        flex-direction:column; align-items:stretch; gap:0;
+        background:var(--ground);
+        border-bottom:var(--line) solid var(--ink);
+        padding:4px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));
+      }
+      .nav:not(.open){display:none}
+      .nav a{padding:12px 4px; border-radius:0; border-bottom:1px solid #D3D1C9}
+      .nav a + a:not(.nav-cta)::before{display:none}
+      .nav a.nav-cta{margin:12px 0 0; text-align:center; border-radius:10px}
+      .lang{margin:12px 0 0; justify-content:center; gap:10px; font-size:15px}
+      .lang .sep{display:none}
+      .nav .lang a{flex:1; max-width:96px; min-height:44px; display:flex; align-items:center; justify-content:center; padding:8px; border:var(--line) solid var(--ink); border-radius:10px; background:var(--card)}
+    }
+    @media (max-width: 860px){
+      .cols-3{grid-template-columns:1fr}
+      .person{grid-template-columns:1fr}
+      .person-photo img{position:static; height:auto; aspect-ratio:4/5; object-position:center 60%}
+      .step{grid-template-columns:44px 1fr}
+      .step p{grid-column:2}
+      .price{grid-template-columns:1fr}
+    }
+    @media (max-width: 560px){
+      .site-header .wrap{height:58px}
+      .brand-symbol{height:34px}
+      .brand-ru{font-size:18px}
+      .card-row, .contact-links{grid-template-columns:1fr}
+      .card-row > *{min-height:52px}
+      .timeline li{grid-template-columns:1fr; gap:4px}
+      .step{grid-template-columns:1fr; gap:6px}
+      .step p{grid-column:auto}
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Новые кассеты, наверх"><img class="brand-symbol" src="../assets/logo/LNC_symbole.png" alt="" width="64" height="40" /><span class="brand-name"><span class="brand-ru">Новые кассеты</span><span class="brand-fr" lang="fr">Les Nouvelles Cassettes</span></span></a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" data-close="Закрыть">Меню</button>
+    <nav class="nav" id="mainNav">
+      <a href="#recit">о подкастах</a>
+      <a href="#intervieweuses">об авторе</a>
+      <a href="#formats">форматы</a>
+      <a href="#etapes">этапы</a>
+      <a href="#forfaits">стоимость</a>
+      <a href="#contact" class="nav-cta">контакты</a>
+      <div class="lang" role="group" aria-label="Langue · Language · Язык">
+        <a href="../" lang="fr" hreflang="fr">FR</a><span class="sep" aria-hidden="true">·</span><a href="../en/" lang="en" hreflang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="./" lang="ru" hreflang="ru" aria-current="page">RU</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- HERO : la carte de visite -->
+  <section class="card hero" aria-label="Новые кассеты">
+    <div class="hero-top has-sub"><span class="hero-title typewriter">Новые кассеты</span><span class="hero-sub" lang="fr">Les Nouvelles Cassettes</span></div>
+    <div class="hero-main">
+      <h1>Любимые голоса и их истории<span class="dot" aria-hidden="true"></span></h1>
+      <p class="lede">Приватные подкасты по индивидуальному заказу, в которых звучат ваши истории и истории ваших близких.</p>
+    </div>
+    <div class="cells cols-2 card-row rule">
+      <a href="mailto:contact@lesnouvellescassettes.fr">contact@lesnouvellescassettes.fr</a>
+      <a href="#formats">послушать отрывки ↓</a>
+    </div>
+  </section>
+
+  <!-- RÉCIT SONORE -->
+  <section class="block" id="recit">
+    <div class="card">
+      <div class="block-head">
+        <h2>О подкастах<span class="dot" aria-hidden="true"></span></h2>
+      </div>
+      <div class="cells cols-3">
+        <div class="cell">
+          <h3>Бережный разговор</h3>
+          <p class="muted">Каждая беседа следует ритму рассказчика, будь то вы сами или близкий вам человек. Так воспоминания возвращаются сами собой.</p>
+        </div>
+        <div class="cell">
+          <h3>Подкаст, созданный для вас</h3>
+          <p class="muted">Продолжительность, композиция, звуковая атмосфера: каждый подкаст рождается из истории, которой он посвящён.</p>
+        </div>
+        <div class="cell">
+          <h3>Настоящая история</h3>
+          <p class="muted">При монтаже наши вопросы исчезают. Остаётся только голос, а созданное для него звуковое оформление задаёт ритм и раскрывает красоту рассказа.</p>
+          <p class="muted">Подкаст, к которому хочется возвращаться, которым хочется поделиться с близкими и который останется будущим поколениям.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERVIEWEUSES -->
+  <section class="block" id="intervieweuses">
+    <div class="card">
+      <div class="block-head">
+        <h2>Об авторе<span class="dot" aria-hidden="true"></span></h2>
+      </div>
+      <div class="cells person">
+        <div class="person-photo">
+          <img class="photo-sophie" src="../assets/sophie_au_micro.jpeg" alt="Софи Хассон у микрофона" />
+        </div>
+        <div>
+          <h3 class="person-name">Софи Хассон (Sophie Hasson)</h3>
+          <p class="person-intro">Автор подкастов, в прошлом адвокат. Изучала искусство рассказа в Mezrab Storytelling School в Амстердаме. Проводит интервью на русском, французском и английском языках.</p>
+          <ol class="timeline">
+            <li>
+              <span class="year">2019</span>
+              <p>Окончив юридический факультет, создала подкаст, для которого взяла интервью более чем у пятидесяти человек. С 2019 по 2024 год вышло 48 выпусков, которые прослушали более миллиона раз.</p>
+            </li>
+            <li>
+              <span class="year">2024</span>
+              <p>Решила обратить микрофон к своим близким. Сначала записала родителей, затем отправилась в США, чтобы взять интервью у своих русских бабушки и дедушки. Восстанавливая их путь, она открыла для себя историю семьи и предков: воспоминания, о которых и не подозревала, и подробности, которых иначе никогда бы не узнала.</p>
+            </li>
+            <li>
+              <span class="year">2025</span>
+              <p>Решила посвятить этот опыт другим семьям и другим историям. Так появились «Новые кассеты»: подкасты, в которых звучат ваши истории и истории ваших близких.</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATS -->
+  <section class="block" id="formats">
+    <div class="card">
+      <div class="block-head">
+        <h2>Форматы<span class="dot" aria-hidden="true"></span></h2>
+        <span class="mono">3 отрывка на французском языке</span>
+      </div>
+      <div class="cells cols-3">
+        <article class="format">
+          <h3>Портрет</h3>
+          <p>В центре повествования один человек: его жизненный путь, важные события, его взгляд на мир.</p>
+          <div class="example">
+            <blockquote>Клодин было 100 лет, когда она приняла меня в своей комнате в доме престарелых в Бордо. В трёх выпусках она рассказывает о своих предках и о собственной жизни: от рождения в Сирии в 1924 году до приезда во Францию в 1945-м. Эту историю открыли для себя трое её детей, пятеро внуков и четверо правнуков.</blockquote>
+            <div class="listen">послушать отрывок</div>
+            <iframe title="Отрывок: Портрет" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/6930b2480c2b3ca2d87a8f7e?accentColor=130360&bgColor=f6e6d0&secondaryColor=1e0847"></iframe>
+          </div>
+        </article>
+
+        <article class="format">
+          <h3>Созвучие голосов</h3>
+          <p>Воспоминания нескольких людей сплетаются в общую историю, увиденную с разных сторон.</p>
+          <div class="example">
+            <blockquote>Паскаль и Джулия возвращаются к своей первой встрече в кинотеатре в Чикаго тридцать пять лет назад.</blockquote>
+            <div class="listen">послушать отрывок</div>
+            <iframe title="Отрывок: Созвучие голосов" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/693f4ee59278bf5c1c02cdbe?accentColor=130360&bgColor=f6e6d0&secondaryColor=130f95"></iframe>
+          </div>
+        </article>
+
+        <article class="format">
+          <h3>Важное событие</h3>
+          <p>Свадьба, рождение ребёнка, юбилей… Подкаст в подарок близким или самим себе, на память о важном дне.</p>
+          <div class="example">
+            <blockquote>Семья рассказывает историю Нади, девочки, которую приняли на воспитание и которая оставила свой след в жизни каждого.</blockquote>
+            <div class="listen">послушать отрывок</div>
+            <iframe title="Отрывок: Важное событие" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/6930bf13fb6ea8e378359f78?accentColor=130360&bgColor=f6e6d0&secondaryColor=433e3c"></iframe>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTAPES -->
+  <section class="block" id="etapes">
+    <div class="card">
+      <div class="block-head">
+        <h2>Этапы<span class="dot" aria-hidden="true"></span></h2>
+      </div>
+      <div class="step">
+        <span class="step-num">1.</span>
+        <h3>Знакомство</h3>
+        <p>Всё начинается с беседы. Мы знакомимся, говорим о ваших пожеланиях и вместе решаем, чья история прозвучит: ваша или близкого вам человека.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">2.</span>
+        <h3>Запись интервью</h3>
+        <p>Мы встречаемся с рассказчиком, с вами или с вашим близким, в удобном для него месте либо на северо-востоке Парижа. Интервью длится от 45 минут до 2 часов, в зависимости от проекта.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">3.</span>
+        <h3>Создание выпусков</h3>
+        <p>Из интервью рождается один или несколько выпусков по 20–40 минут. У каждого есть авторский текст, свой ритм и звуковое оформление.</p>
+      </div>
+      <div class="step">
+        <span class="step-num">4.</span>
+        <h3>Слушать, делиться, хранить</h3>
+        <p>Вы и все, с кем вы захотите поделиться, получите по электронной почте или в отдельной группе WhatsApp ссылку на закрытый сайт, где выпуски можно слушать и скачать. По желанию мы передадим их и на флеш-накопителе.</p>
+      </div>
+      <div class="note">Вместе с выпусками вы получите исходные записи без монтажа.</div>
+    </div>
+  </section>
+
+  <!-- FORFAITS -->
+  <section class="block" id="forfaits">
+    <div class="card">
+      <div class="block-head">
+        <h2>Стоимость<span class="dot" aria-hidden="true"></span></h2>
+        <span class="mono">ориентировочные цены</span>
+      </div>
+      <p class="intro-row">Каждый подкаст уникален. Стоимость зависит от количества выпусков, сложности монтажа и ваших пожеланий.</p>
+      <div class="cells cols-3">
+        <div class="phase">
+          <h3>Подготовка</h3>
+          <div class="phase-item">
+            <strong>Знакомство</strong>
+            <p>Подготовка и интервью.</p>
+            <span class="duration">от <span class="half" aria-label="половина"><sup>1</sup>/<sub>2</sub></span> до 2 дней на серию</span>
+          </div>
+        </div>
+        <div class="phase">
+          <h3>Создание</h3>
+          <div class="phase-item">
+            <strong>Чистка записи</strong>
+            <p>Убираем паузы, запинки и слова-паразиты.</p>
+            <span class="duration">от <span class="half" aria-label="половина"><sup>1</sup>/<sub>2</sub></span> до 1 дня на выпуск</span>
+          </div>
+          <div class="phase-item">
+            <strong>Монтаж и звуковое оформление</strong>
+            <p>Монтаж, авторский текст, музыка.</p>
+            <span class="duration">1–2 дня на выпуск</span>
+          </div>
+        </div>
+        <div class="phase">
+          <h3>Передача</h3>
+          <div class="phase-item">
+            <strong>Доступ для вас и ваших близких</strong>
+            <p>Закрытый сайт, ссылки для скачивания.</p>
+            <span class="duration">от <span class="half" aria-label="половина"><sup>1</sup>/<sub>2</sub></span> до 1 дня на серию</span>
+          </div>
+        </div>
+      </div>
+      <div class="price">
+        <p>После первой беседы мы подготовим для вас индивидуальный расчёт.</p>
+        <div class="from">
+          <span class="mono">от</span>
+          <strong>850 € за выпуск<span class="dot" aria-hidden="true"></span></strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="block" id="contact">
+    <div class="card">
+      <div class="contact-main">
+        <h2>Поделитесь своим замыслом<span class="dot" aria-hidden="true"></span></h2>
+        <p>Расскажите, чью историю вам хотелось бы сохранить. Мы вскоре ответим на ваши вопросы, подготовим расчёт и расскажем о следующих шагах.</p>
+        <a class="btn" href="mailto:contact@lesnouvellescassettes.fr">написать нам →</a>
+      </div>
+      <div class="cells card-row contact-links rule">
+        <a href="mailto:contact@lesnouvellescassettes.fr">contact@lesnouvellescassettes.fr</a>
+        <a href="https://lesnouvellescassettes.fr">lesnouvellescassettes.fr</a>
+        <a href="https://www.linkedin.com/company/les-nouvelles-cassettes" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span><a href="../mentions-legales.html" hreflang="fr"><strong>Юридическая информация (на французском)</strong></a></span>
+    <span>Контакты: contact@lesnouvellescassettes.fr</span>
+  </div>
+</footer>
+
+<script>
+  // Menu mobile
+  (function(){
+    var btn = document.getElementById('menuBtn');
+    var nav = document.getElementById('mainNav');
+    var label = btn.textContent, labelClose = btn.getAttribute('data-close');
+    function close(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent = label; }
+    btn.addEventListener('click', function(){
+      var open = nav.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? labelClose : label;
+    });
+    nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
+    document.addEventListener('click', function(e){
+      if (!nav.contains(e.target) && !btn.contains(e.target)) close();
+    });
+  })();
+</script>
+</body>
+</html>
