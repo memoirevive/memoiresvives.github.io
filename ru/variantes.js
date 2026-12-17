@@ -112,6 +112,7 @@ window.VARIANTES = {
     { ru: "Давайте познакомимся", fr: "Faisons connaissance (proche du FR)" }
   ],
   "etape-1-texte": [
+    { ru: "Всё начинается с беседы. Мы знакомимся, говорим о ваших пожеланиях и вместе определяем контуры проекта.", fr: "Tout commence par un échange. Nous faisons connaissance, parlons de vos souhaits et définissons ensemble les contours du projet." },
     { ru: "Сначала мы встречаемся, чтобы познакомиться и вместе определить контуры проекта в соответствии с вашими пожеланиями.", fr: "Nous commençons par un temps d'échange pour nous rencontrer et définir ensemble les contours du projet selon vos envies. (proche du FR)" }
   ],
   "etape-2-texte": [

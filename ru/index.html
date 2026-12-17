@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="../assets/favicon-180.png?v=6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Shadows+Into+Light+Two&family=Special+Elite&family=PT+Mono&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Shadows+Into+Light+Two&family=Special+Elite&display=swap" rel="stylesheet" />
   <style>
     /* Le site est la carte de visite dépliée : chaque bloc est une carte blanche
        à coins arrondis, découpée en cases par des filets noirs. */
@@ -225,10 +225,11 @@
     }
     .card-row a:hover{background:var(--hover)}
 
-    .hero-top.has-sub{flex-direction:column; gap:10px; height:auto; padding-block:clamp(16px, 2vw, 22px)}
-    /* Traduction du nom : même esprit machine à écrire que « Les Nouvelles Cassettes ».
-       Special Elite n'a pas de cyrillique : PT Mono prend le relais pour le russe. */
-    .hero-sub{font-family:"Special Elite", "PT Mono", "Courier New", Courier, monospace; font-size:clamp(17px, 2.3vw, 26px); letter-spacing:.05em; color:var(--muted); line-height:1; white-space:nowrap}
+    .hero-top.has-sub{flex-direction:column; gap:clamp(8px, 1.2vw, 14px); height:auto; padding-block:clamp(18px, 2.4vw, 26px)}
+    /* Traduction du nom, à environ 80 % de « Les Nouvelles Cassettes ».
+       Special Elite n'a pas de cyrillique : IBM Plex Mono, passé dans un léger
+       filtre d'encre (#encre, en bas de page), imite le tapé machine. */
+    .hero-sub{font-family:"IBM Plex Mono", "Courier New", Courier, monospace; font-weight:500; font-size:clamp(19px, 3vw, 34px); letter-spacing:.05em; color:var(--muted); line-height:1; white-space:nowrap; filter:url(#encre)}
 
     /* ---------- Sections ---------- */
     section.block{margin-top:clamp(48px, 7vw, 80px)}
@@ -392,6 +393,7 @@
 </head>
 
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="encre"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.4"/></filter></svg>
 
 <header class="site-header">
   <div class="wrap">
@@ -418,7 +420,7 @@
   <section class="card hero" aria-label="Новые кассеты">
     <div class="hero-top has-sub"><span class="hero-title typewriter" lang="fr">Les Nouvelles Cassettes</span><span class="hero-sub" data-fr="Les Nouvelles Cassettes">Новые кассеты</span></div>
     <div class="hero-main">
-      <h1 data-k="accroche" data-fr="Les voix que l&#x27;on aime et leurs histoires">Любимые голоса и их истории<span class="dot" aria-hidden="true"></span></h1>
+      <h1 data-k="accroche" data-fr="Vos histoires, de vive voix (litt. « de la bouche même »)">Ваши истории из первых уст<span class="dot" aria-hidden="true"></span></h1>
       <p class="lede" data-k="sous-accroche" data-fr="Des podcasts privés réalisés sur commande, dans lesquels résonnent vos histoires et celles de vos proches.">Приватные подкасты по индивидуальному заказу, в которых звучат ваши истории и истории ваших близких.</p>
     </div>
     <div class="cells cols-2 card-row rule">
@@ -436,16 +438,16 @@
       <div class="cells cols-3">
         <div class="cell">
           <h3 data-k="podcast-1-titre" data-fr="Une conversation attentive (« бережный » : délicat, qui prend soin)">Бережный разговор</h3>
-          <p class="muted" data-k="podcast-1-texte" data-fr="Chaque entretien suit le rythme de la personne qui raconte, que ce soit vous-même ou un de vos proches. Ainsi, les souvenirs reviennent d&#x27;eux-mêmes.">Каждая беседа следует ритму рассказчика, будь то вы сами или близкий вам человек. Так воспоминания возвращаются сами собой.</p>
+          <p class="muted" data-k="podcast-1-texte" data-fr="Chaque entretien suit le rythme de ceux qui racontent, en aidant leurs histoires et leurs souvenirs à se révéler.">Каждая беседа следует ритму тех, кто рассказывает, помогая раскрыться их историям и воспоминаниям.</p>
         </div>
         <div class="cell">
           <h3 data-k="podcast-2-titre" data-fr="Un podcast créé pour vous">Подкаст, созданный для вас</h3>
-          <p class="muted" data-k="podcast-2-texte" data-fr="Durée, structure, ambiance sonore : chaque podcast naît de l&#x27;histoire à laquelle il est consacré.">Продолжительность, композиция, звуковая атмосфера: каждый подкаст рождается из истории, которой он посвящён.</p>
+          <p class="muted" data-k="podcast-2-texte" data-fr="Durée, structure, ambiance sonore : chaque détail du podcast est choisi en fonction du récit et l&#x27;illustre.">Продолжительность, композиция, звуковая атмосфера: каждая деталь подкаста подобрана под рассказ и иллюстрирует его.</p>
         </div>
         <div class="cell">
           <h3 data-k="podcast-3-titre" data-fr="Une véritable histoire">Настоящая история</h3>
-          <p class="muted" data-k="podcast-3-texte" data-fr="Au montage, nos questions disparaissent. Seule la voix reste, et l&#x27;habillage sonore créé pour elle donne le rythme et révèle la beauté du récit.">При монтаже наши вопросы исчезают. Остаётся только голос, а созданное для него звуковое оформление задаёт ритм и раскрывает красоту рассказа.</p>
-          <p class="muted" data-k="podcast-3-texte-2" data-fr="Un podcast auquel on a envie de revenir, que l&#x27;on a envie de partager avec ses proches et qui restera pour les générations futures.">Подкаст, к которому хочется возвращаться, которым хочется поделиться с близкими и который останется будущим поколениям.</p>
+          <p class="muted" data-k="podcast-3-texte" data-fr="Au montage, nos questions disparaissent. Seule la voix reste, et l&#x27;habillage sonore créé pour elle révèle la beauté du récit.">При монтаже наши вопросы исчезают. Остаётся только голос, а созданное для него звуковое оформление раскрывает красоту рассказа.</p>
+          <p class="muted" data-k="podcast-3-texte-2" data-fr="On peut l&#x27;écouter encore et encore, le partager avec ses proches et le conserver pour les générations futures.">Его можно слушать снова и снова, делиться им с близкими и сохранить для будущих поколений.</p>
         </div>
       </div>
     </div>
@@ -455,7 +457,7 @@
   <section class="block" id="intervieweuses">
     <div class="card">
       <div class="block-head">
-        <h2 data-k="titre-interviewer" data-fr="Votre intervieweuse (« интервьюер » : masculin grammatical, usage courant pour une femme)">Ваш интервьюер<span class="dot" aria-hidden="true"></span></h2>
+        <h2 data-k="titre-interviewer" data-fr="Votre interlocutrice (féminin)">Ваша собеседница<span class="dot" aria-hidden="true"></span></h2>
       </div>
       <div class="cells person">
         <div class="person-photo">
@@ -463,11 +465,11 @@
         </div>
         <div>
           <h3 class="person-name" data-fr="Sophie Hasson">Софи Хассон (Sophie Hasson)</h3>
-          <p class="person-intro" data-k="sophie-intro" data-fr="Autrice de podcasts, ancienne avocate. A étudié l&#x27;art du récit à la Mezrab Storytelling School d&#x27;Amsterdam. Mène les entretiens en russe, en français et en anglais.">Автор подкастов, в прошлом адвокат. Изучала искусство рассказа в Mezrab Storytelling School в Амстердаме.<br>Проводит интервью на русском, французском и английском языках.</p>
+          <p class="person-intro" data-k="sophie-intro" data-fr="Autrice de podcasts, ancienne avocate. A étudié l&#x27;art du récit à la Mezrab Storytelling School d&#x27;Amsterdam. Mène les entretiens en russe, en français et en anglais.">Автор подкастов, в прошлом адвокат, изучала искусство рассказа в Mezrab Storytelling School в Амстердаме.<br>Проводит интервью на русском, французском и английском языках.</p>
           <ol class="timeline">
             <li>
               <span class="year">2019</span>
-              <p data-fr="Après la faculté de droit, elle a créé un podcast pour lequel elle a interviewé plus de cinquante personnes. De 2019 à 2024, 48 épisodes sont sortis, écoutés plus d&#x27;un million de fois.">Окончив юридический факультет, создала подкаст, для которого взяла интервью более чем у пятидесяти человек. С 2019 по 2024 год вышло 48 выпусков, которые прослушали более миллиона раз.</p>
+              <p data-fr="Après la faculté de droit, Sophie Hasson a créé un podcast pour lequel elle a interviewé plus de cinquante personnes. De 2019 à 2024, 48 épisodes sont sortis, écoutés plus d&#x27;un million de fois.">Окончив юридический факультет, Софи Хассон создала подкаст, для которого взяла интервью более чем у пятидесяти человек. С 2019 по 2024 год вышло 48 выпусков, которые прослушали более миллиона раз.</p>
             </li>
             <li>
               <span class="year">2024</span>
@@ -532,12 +534,12 @@
       <div class="step">
         <span class="step-num">1.</span>
         <h3 data-k="etape-1-titre" data-fr="Faire connaissance">Знакомство</h3>
-        <p data-k="etape-1-texte" data-fr="Tout commence par un échange. Nous faisons connaissance, parlons de vos envies et décidons ensemble quelle histoire sera racontée : la vôtre ou celle d&#x27;un de vos proches.">Всё начинается с беседы. Мы знакомимся, говорим о ваших пожеланиях и вместе решаем, чья история прозвучит: ваша или близкого вам человека.</p>
+        <p data-k="etape-1-texte" data-fr="Tout commence par un échange. Nous faisons connaissance, parlons de vos souhaits et « décidons ensemble de définir » les contours du projet selon vos souhaits.">Всё начинается с беседы. Мы знакомимся, говорим о ваших пожеланиях и вместе решаем определить контуры проекта в соответствии с вашими пожеланиями.</p>
       </div>
       <div class="step">
         <span class="step-num">2.</span>
         <h3 data-fr="L&#x27;enregistrement de l&#x27;interview">Запись интервью</h3>
-        <p data-k="etape-2-texte" data-fr="Nous retrouvons la personne qui raconte, vous ou votre proche, dans le lieu qui lui convient ou dans le nord-est de Paris. L&#x27;interview dure de 45 minutes à 2 heures, selon le projet.">Мы встречаемся с рассказчиком, с вами или с вашим близким, в удобном для него месте либо на северо-востоке Парижа. Интервью длится от 45 минут до 2 часов, в зависимости от проекта.</p>
+        <p data-k="etape-2-texte" data-fr="Nous retrouvons la personne qui raconte, vous ou votre proche, dans le lieu qui lui convient. L&#x27;interview dure de 45 minutes à 2 heures, selon le projet.">Мы встречаемся с рассказчиком, с вами или с вашим близким, в удобном для него месте. Интервью длится от 45 минут до 2 часов, в зависимости от проекта.</p>
       </div>
       <div class="step">
         <span class="step-num">3.</span>
@@ -547,7 +549,7 @@
       <div class="step">
         <span class="step-num">4.</span>
         <h3 data-k="etape-4-titre" data-fr="Écouter, partager, conserver">Слушать, делиться, хранить</h3>
-        <p data-k="etape-4-texte" data-fr="Vous et toutes les personnes avec qui vous voulez les partager recevrez, par e-mail ou dans un groupe WhatsApp dédié, un lien vers un site privé où l&#x27;on peut écouter et télécharger les épisodes. Sur demande, nous les remettons aussi sur clé USB.">Вы и все, с кем вы захотите поделиться, получите по электронной почте или в отдельной группе WhatsApp ссылку на закрытый сайт, где выпуски можно слушать и скачать. По желанию мы передадим их и на флеш-накопителе.</p>
+        <p data-k="etape-4-texte" data-fr="Vous et vos proches recevrez par e-mail ou sur WhatsApp un lien vers un site privé où l&#x27;on peut écouter et télécharger les épisodes. Sur demande, nous les remettons aussi sur clé USB.">Вы и ваши близкие получите по почте или в WhatsApp ссылку на закрытый сайт, где выпуски можно слушать и скачать. По желанию мы передадим их и на флеш-накопителе.</p>
       </div>
       <div class="note" data-k="note-rushes" data-fr="Avec les épisodes, vous recevrez les enregistrements bruts, non montés.">Вместе с выпусками вы получите исходные записи без монтажа.</div>
     </div>
@@ -607,7 +609,7 @@
     <div class="card">
       <div class="contact-main">
         <h2 data-k="titre-contact" data-fr="Partagez-nous votre projet (« замысел » : idée, intention)">Поделитесь своим замыслом<span class="dot" aria-hidden="true"></span></h2>
-        <p data-k="contact-texte" data-fr="Dites-nous quelle histoire vous aimeriez conserver. Nous répondrons rapidement à vos questions, préparerons un devis et vous présenterons les prochaines étapes.">Расскажите, чью историю вам хотелось бы сохранить. Мы вскоре ответим на ваши вопросы, подготовим расчёт и расскажем о следующих шагах.</p>
+        <p data-k="contact-texte" data-fr="Parlez-nous de vos envies. Nous répondrons vite à vos questions et vous présenterons les prochaines étapes.">Расскажите о своих пожеланиях. Мы быстро ответим на ваши вопросы и расскажем о следующих шагах.</p>
         <a class="btn" href="mailto:contact@lesnouvellescassettes.fr" data-k="bouton-mail" data-fr="nous écrire →">написать нам →</a>
       </div>
       <div class="cells card-row contact-links rule">
