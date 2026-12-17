@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Новые кассеты (Les Nouvelles Cassettes) · Любимые голоса и их истории</title>
-  <meta name="description" content="«Новые кассеты»: подкасты о вас и ваших близких. Софи Хассон записывает истории, которые хочется сохранить и переслушивать." />
+  <title data-k="titre" data-fr="Les Nouvelles Cassettes · Les voix que l&#x27;on aime et leurs histoires">Новые кассеты (Les Nouvelles Cassettes) · Любимые голоса и их истории</title>
+  <meta name="description" data-k="description" data-fr="« Les Nouvelles Cassettes » : des podcasts sur vous et vos proches. Sophie Hasson enregistre les histoires que l&#x27;on a envie de garder et de réécouter." content="«Новые кассеты»: подкасты о вас и ваших близких. Софи Хассон записывает истории, которые хочется сохранить и переслушивать." />
   <link rel="alternate" hreflang="fr" href="https://lesnouvellescassettes.fr/" />
   <link rel="alternate" hreflang="en" href="https://lesnouvellescassettes.fr/en/" />
   <link rel="alternate" hreflang="ru" href="https://lesnouvellescassettes.fr/ru/" />
@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="../assets/favicon-180.png?v=6" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Shadows+Into+Light+Two&family=Special+Elite&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Inter:wght@400;500;600&family=DM+Mono:wght@300;400;500&family=IBM+Plex+Mono:wght@300;400;500&family=Shadows+Into+Light+Two&family=Special+Elite&family=PT+Mono&display=swap" rel="stylesheet" />
   <style>
     /* Le site est la carte de visite dépliée : chaque bloc est une carte blanche
        à coins arrondis, découpée en cases par des filets noirs. */
@@ -145,13 +145,11 @@
       transition:background .2s ease;
     }
     .nav a:hover{background:var(--card)}
-    .nav a + a:not(.nav-cta)::before{
+    .nav > a + a::before{
       content:""; position:absolute; left:-4.5px; top:50%;
       width:1px; height:14px; transform:translateY(-50%);
       background:#B9B6AC;
     }
-    .nav a.nav-cta{border:var(--line) solid var(--ink); background:var(--card); margin-left:8px}
-    .nav a.nav-cta:hover{background:var(--ink); color:var(--card)}
     .menu-btn{
       display:none;
       font-family:var(--mono); font-size:14px;
@@ -159,12 +157,34 @@
       border:var(--line) solid var(--ink); border-radius:8px;
       padding:6px 14px; cursor:pointer;
     }
-    /* Sélecteur de langue */
-    .lang{display:flex; align-items:center; font-family:var(--mono); font-size:13px}
-    .lang .sep{color:#B9B6AC}
-    .nav .lang a{padding:5px 4px}
-    .nav .lang a[aria-current="page"]{background:var(--ink); color:var(--card); text-decoration:none}
-    .nav .lang a:not([aria-current]){text-decoration:underline; text-decoration-color:#B9B6AC; text-underline-offset:3px}
+    .menu-btn svg{display:block; width:17px; height:17px}
+    .menu-btn.is-open{padding:6px 10px}
+    /* Sélecteur de langue : la langue affichée est dans un encadré blanc ;
+       un clic sur l'encadré déroule les autres langues. */
+    .lang{position:relative; margin-left:8px; font-family:var(--mono); font-size:14px}
+    .lang summary{
+      list-style:none; cursor:pointer; user-select:none;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      padding:6px 10px 6px 12px;
+      border:var(--line) solid var(--ink); border-radius:8px; background:var(--card);
+      transition:background .2s ease, color .2s ease;
+    }
+    .lang summary::-webkit-details-marker{display:none}
+    .lang summary::after{
+      content:""; width:6px; height:6px;
+      border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+      transform:translateY(-2px) rotate(45deg); transition:transform .2s ease;
+    }
+    .lang[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+    @media (hover: hover){ .lang summary:hover{background:var(--ink); color:var(--card)} }
+    .lang-menu{
+      position:absolute; top:calc(100% + 6px); right:0; min-width:100%;
+      display:flex; flex-direction:column;
+      background:var(--card); border:var(--line) solid var(--ink); border-radius:8px; overflow:hidden;
+    }
+    .nav .lang-menu a{padding:8px 12px; border-radius:0; text-align:center}
+    .nav .lang-menu a + a{border-top:1px solid #D3D1C9}
+    .nav .lang-menu a:hover{background:var(--hover)}
 
     /* ---------- Hero : la carte de visite ---------- */
     .hero{margin-top:clamp(16px, 2.5vw, 24px)}
@@ -206,7 +226,9 @@
     .card-row a:hover{background:var(--hover)}
 
     .hero-top.has-sub{flex-direction:column; gap:10px; height:auto; padding-block:clamp(16px, 2vw, 22px)}
-    .hero-sub{font-family:var(--mono); font-size:clamp(13px, 1.3vw, 15px); color:var(--muted); line-height:1}
+    /* Traduction du nom : même esprit machine à écrire que « Les Nouvelles Cassettes ».
+       Special Elite n'a pas de cyrillique : PT Mono prend le relais pour le russe. */
+    .hero-sub{font-family:"Special Elite", "PT Mono", "Courier New", Courier, monospace; font-size:clamp(17px, 2.3vw, 26px); letter-spacing:.05em; color:var(--muted); line-height:1; white-space:nowrap}
 
     /* ---------- Sections ---------- */
     section.block{margin-top:clamp(48px, 7vw, 80px)}
@@ -343,11 +365,11 @@
       }
       .nav:not(.open){display:none}
       .nav a{padding:12px 4px; border-radius:0; border-bottom:1px solid #D3D1C9}
-      .nav a + a:not(.nav-cta)::before{display:none}
-      .nav a.nav-cta{margin:12px 0 0; text-align:center; border-radius:10px}
-      .lang{margin:12px 0 0; justify-content:center; gap:10px; font-size:15px}
-      .lang .sep{display:none}
-      .nav .lang a{flex:1; max-width:96px; min-height:44px; display:flex; align-items:center; justify-content:center; padding:8px; border:var(--line) solid var(--ink); border-radius:10px; background:var(--card)}
+      .nav > a + a::before{display:none}
+      .lang{margin:16px 0 0; display:flex; flex-direction:column; align-items:center; font-size:15px}
+      .lang summary{min-width:96px; min-height:44px; border-radius:10px}
+      .lang-menu{position:static; margin-top:8px; min-width:96px; border-radius:10px}
+      .nav .lang-menu a{min-height:44px; display:flex; align-items:center; justify-content:center; padding:8px; border-bottom:0}
     }
     @media (max-width: 860px){
       .cols-3{grid-template-columns:1fr}
@@ -376,15 +398,16 @@
     <a href="#top" class="brand" aria-label="Новые кассеты, наверх"><img class="brand-logo" src="../assets/logo/LNC_logo.png" alt="Les Nouvelles Cassettes" width="169" height="50" /></a>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mainNav" data-close="Закрыть">Меню</button>
     <nav class="nav" id="mainNav">
-      <a href="#recit">о подкастах</a>
-      <a href="#intervieweuses">об авторе</a>
-      <a href="#formats">форматы</a>
-      <a href="#etapes">этапы</a>
-      <a href="#forfaits">стоимость</a>
-      <a href="#contact" class="nav-cta">контакты</a>
-      <div class="lang" role="group" aria-label="Langue · Language · Язык">
-        <a href="../" lang="fr" hreflang="fr">FR</a><span class="sep" aria-hidden="true">·</span><a href="../en/" lang="en" hreflang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="./" lang="ru" hreflang="ru" aria-current="page">RU</a>
-      </div>
+      <a href="#recit" data-k="menu-podcast" data-fr="votre podcast">ваш подкаст</a>
+      <a href="#intervieweuses" data-k="menu-interviewer" data-fr="votre intervieweuse (en russe « интервьюер » reste au masculin grammatical)">ваш интервьюер</a>
+      <a href="#formats" data-fr="les formats">форматы</a>
+      <a href="#etapes" data-k="menu-etapes" data-fr="les étapes">этапы</a>
+      <a href="#forfaits" data-k="menu-prix" data-fr="le prix">стоимость</a>
+      <a href="#contact" data-fr="contact">контакты</a>
+      <details class="lang">
+        <summary aria-label="Langue · Language · Язык : Русский">RU</summary>
+        <div class="lang-menu"><a href="../" lang="fr" hreflang="fr" title="Français">FR</a><a href="../en/" lang="en" hreflang="en" title="English">EN</a></div>
+      </details>
     </nav>
   </div>
 </header>
@@ -393,14 +416,14 @@
 
   <!-- HERO : la carte de visite -->
   <section class="card hero" aria-label="Новые кассеты">
-    <div class="hero-top has-sub"><span class="hero-title typewriter" lang="fr">Les Nouvelles Cassettes</span><span class="hero-sub">Новые кассеты</span></div>
+    <div class="hero-top has-sub"><span class="hero-title typewriter" lang="fr">Les Nouvelles Cassettes</span><span class="hero-sub" data-fr="Les Nouvelles Cassettes">Новые кассеты</span></div>
     <div class="hero-main">
-      <h1>Любимые голоса и их истории<span class="dot" aria-hidden="true"></span></h1>
-      <p class="lede">Приватные подкасты по индивидуальному заказу, в которых звучат ваши истории и истории ваших близких.</p>
+      <h1 data-k="accroche" data-fr="Les voix que l&#x27;on aime et leurs histoires">Любимые голоса и их истории<span class="dot" aria-hidden="true"></span></h1>
+      <p class="lede" data-k="sous-accroche" data-fr="Des podcasts privés réalisés sur commande, dans lesquels résonnent vos histoires et celles de vos proches.">Приватные подкасты по индивидуальному заказу, в которых звучат ваши истории и истории ваших близких.</p>
     </div>
     <div class="cells cols-2 card-row rule">
       <a href="mailto:contact@lesnouvellescassettes.fr">contact@lesnouvellescassettes.fr</a>
-      <a href="#formats">послушать отрывки ↓</a>
+      <a href="#formats" data-k="lien-extraits" data-fr="écouter des extraits ↓">послушать отрывки ↓</a>
     </div>
   </section>
 
@@ -408,21 +431,21 @@
   <section class="block" id="recit">
     <div class="card">
       <div class="block-head">
-        <h2>О подкастах<span class="dot" aria-hidden="true"></span></h2>
+        <h2 data-k="titre-podcast" data-fr="À propos de votre podcast">О вашем подкасте<span class="dot" aria-hidden="true"></span></h2>
       </div>
       <div class="cells cols-3">
         <div class="cell">
-          <h3>Бережный разговор</h3>
-          <p class="muted">Каждая беседа следует ритму рассказчика, будь то вы сами или близкий вам человек. Так воспоминания возвращаются сами собой.</p>
+          <h3 data-k="podcast-1-titre" data-fr="Une conversation attentive (« бережный » : délicat, qui prend soin)">Бережный разговор</h3>
+          <p class="muted" data-k="podcast-1-texte" data-fr="Chaque entretien suit le rythme de la personne qui raconte, que ce soit vous-même ou un de vos proches. Ainsi, les souvenirs reviennent d&#x27;eux-mêmes.">Каждая беседа следует ритму рассказчика, будь то вы сами или близкий вам человек. Так воспоминания возвращаются сами собой.</p>
         </div>
         <div class="cell">
-          <h3>Подкаст, созданный для вас</h3>
-          <p class="muted">Продолжительность, композиция, звуковая атмосфера: каждый подкаст рождается из истории, которой он посвящён.</p>
+          <h3 data-k="podcast-2-titre" data-fr="Un podcast créé pour vous">Подкаст, созданный для вас</h3>
+          <p class="muted" data-k="podcast-2-texte" data-fr="Durée, structure, ambiance sonore : chaque podcast naît de l&#x27;histoire à laquelle il est consacré.">Продолжительность, композиция, звуковая атмосфера: каждый подкаст рождается из истории, которой он посвящён.</p>
         </div>
         <div class="cell">
-          <h3>Настоящая история</h3>
-          <p class="muted">При монтаже наши вопросы исчезают. Остаётся только голос, а созданное для него звуковое оформление задаёт ритм и раскрывает красоту рассказа.</p>
-          <p class="muted">Подкаст, к которому хочется возвращаться, которым хочется поделиться с близкими и который останется будущим поколениям.</p>
+          <h3 data-k="podcast-3-titre" data-fr="Une véritable histoire">Настоящая история</h3>
+          <p class="muted" data-k="podcast-3-texte" data-fr="Au montage, nos questions disparaissent. Seule la voix reste, et l&#x27;habillage sonore créé pour elle donne le rythme et révèle la beauté du récit.">При монтаже наши вопросы исчезают. Остаётся только голос, а созданное для него звуковое оформление задаёт ритм и раскрывает красоту рассказа.</p>
+          <p class="muted" data-k="podcast-3-texte-2" data-fr="Un podcast auquel on a envie de revenir, que l&#x27;on a envie de partager avec ses proches et qui restera pour les générations futures.">Подкаст, к которому хочется возвращаться, которым хочется поделиться с близкими и который останется будущим поколениям.</p>
         </div>
       </div>
     </div>
@@ -432,27 +455,27 @@
   <section class="block" id="intervieweuses">
     <div class="card">
       <div class="block-head">
-        <h2>Об авторе<span class="dot" aria-hidden="true"></span></h2>
+        <h2 data-k="titre-interviewer" data-fr="Votre intervieweuse (« интервьюер » : masculin grammatical, usage courant pour une femme)">Ваш интервьюер<span class="dot" aria-hidden="true"></span></h2>
       </div>
       <div class="cells person">
         <div class="person-photo">
           <img class="photo-sophie" src="../assets/sophie_au_micro.jpeg" alt="Софи Хассон у микрофона" />
         </div>
         <div>
-          <h3 class="person-name">Софи Хассон (Sophie Hasson)</h3>
-          <p class="person-intro">Автор подкастов, в прошлом адвокат. Изучала искусство рассказа в Mezrab Storytelling School в Амстердаме.<br>Проводит интервью на русском, французском и английском языках.</p>
+          <h3 class="person-name" data-fr="Sophie Hasson">Софи Хассон (Sophie Hasson)</h3>
+          <p class="person-intro" data-k="sophie-intro" data-fr="Autrice de podcasts, ancienne avocate. A étudié l&#x27;art du récit à la Mezrab Storytelling School d&#x27;Amsterdam. Mène les entretiens en russe, en français et en anglais.">Автор подкастов, в прошлом адвокат. Изучала искусство рассказа в Mezrab Storytelling School в Амстердаме.<br>Проводит интервью на русском, французском и английском языках.</p>
           <ol class="timeline">
             <li>
               <span class="year">2019</span>
-              <p>Окончив юридический факультет, создала подкаст, для которого взяла интервью более чем у пятидесяти человек. С 2019 по 2024 год вышло 48 выпусков, которые прослушали более миллиона раз.</p>
+              <p data-fr="Après la faculté de droit, elle a créé un podcast pour lequel elle a interviewé plus de cinquante personnes. De 2019 à 2024, 48 épisodes sont sortis, écoutés plus d&#x27;un million de fois.">Окончив юридический факультет, создала подкаст, для которого взяла интервью более чем у пятидесяти человек. С 2019 по 2024 год вышло 48 выпусков, которые прослушали более миллиона раз.</p>
             </li>
             <li>
               <span class="year">2024</span>
-              <p>Решила обратить микрофон к своим близким. Сначала записала родителей, затем отправилась в США, чтобы взять интервью у своих русских бабушки и дедушки. Восстанавливая их путь, она открыла для себя историю семьи и предков: воспоминания, о которых и не подозревала, и подробности, которых иначе никогда бы не узнала.</p>
+              <p data-fr="Elle a décidé de tourner son micro vers ses proches. Elle a d&#x27;abord enregistré ses parents, puis elle est partie aux États-Unis pour interviewer ses grands-parents russes. En retraçant leur parcours, elle a découvert l&#x27;histoire de sa famille et de ses ancêtres : des souvenirs qu&#x27;elle ne soupçonnait pas et des détails qu&#x27;elle n&#x27;aurait jamais connus autrement.">Решила обратить микрофон к своим близким. Сначала записала родителей, затем отправилась в США, чтобы взять интервью у своих русских бабушки и дедушки. Восстанавливая их путь, она открыла для себя историю семьи и предков: воспоминания, о которых и не подозревала, и подробности, которых иначе никогда бы не узнала.</p>
             </li>
             <li>
               <span class="year">2025</span>
-              <p>Решила посвятить этот опыт другим семьям и другим историям. Так появились «Новые кассеты»: подкасты, в которых звучат ваши истории и истории ваших близких.</p>
+              <p data-fr="Elle a décidé de consacrer cette expérience à d&#x27;autres familles et à d&#x27;autres histoires. C&#x27;est ainsi que sont nées « Les Nouvelles Cassettes » : des podcasts dans lesquels résonnent vos histoires et celles de vos proches.">Решила посвятить этот опыт другим семьям и другим историям. Так появились «Новые кассеты»: подкасты, в которых звучат ваши истории и истории ваших близких.</p>
             </li>
           </ol>
         </div>
@@ -464,36 +487,35 @@
   <section class="block" id="formats">
     <div class="card">
       <div class="block-head">
-        <h2>Форматы<span class="dot" aria-hidden="true"></span></h2>
-        <span class="mono">3 отрывка на французском языке</span>
+        <h2 data-fr="Les formats">Форматы<span class="dot" aria-hidden="true"></span></h2>
       </div>
       <div class="cells cols-3">
         <article class="format">
-          <h3>Портрет</h3>
-          <p>В центре повествования один человек: его жизненный путь, важные события, его взгляд на мир.</p>
+          <h3 data-fr="Portrait">Портрет</h3>
+          <p data-fr="Au centre du récit, une seule personne : son parcours de vie, les événements marquants, son regard sur le monde.">В центре повествования один человек: его жизненный путь, важные события, его взгляд на мир.</p>
           <div class="example">
-            <blockquote>Клодин было 100 лет, когда она приняла меня в своей комнате в доме престарелых в Бордо. В трёх выпусках она рассказывает о своих предках и о собственной жизни: от рождения в Сирии в 1924 году до приезда во Францию в 1945-м. Эту историю открыли для себя трое её детей, пятеро внуков и четверо правнуков.</blockquote>
-            <div class="listen">послушать отрывок</div>
+            <blockquote data-fr="Claudine avait 100 ans quand elle m&#x27;a reçue dans sa chambre, dans une maison de retraite à Bordeaux. En trois épisodes, elle raconte ses ancêtres et sa propre vie : de sa naissance en Syrie en 1924 à son arrivée en France en 1945. Ses trois enfants, cinq petits-enfants et quatre arrière-petits-enfants ont découvert cette histoire.">Клодин было 100 лет, когда она приняла меня в своей комнате в доме престарелых в Бордо. В трёх выпусках она рассказывает о своих предках и о собственной жизни: от рождения в Сирии в 1924 году до приезда во Францию в 1945-м. Эту историю открыли для себя трое её детей, пятеро внуков и четверо правнуков.</blockquote>
+            <div class="listen" data-k="ecouter" data-fr="écouter un extrait (en français)">послушать отрывок (на французском языке)</div>
             <iframe title="Отрывок: Портрет" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/6930b2480c2b3ca2d87a8f7e?accentColor=130360&bgColor=f6e6d0&secondaryColor=1e0847"></iframe>
           </div>
         </article>
 
         <article class="format">
-          <h3>Созвучие голосов</h3>
-          <p>Воспоминания нескольких людей сплетаются в общую историю, увиденную с разных сторон.</p>
+          <h3 data-k="format-2-titre" data-fr="Voix en harmonie (litt. « consonance des voix »)">Созвучие голосов</h3>
+          <p data-fr="Les souvenirs de plusieurs personnes s&#x27;entrelacent en une histoire commune, vue sous différents angles.">Воспоминания нескольких людей сплетаются в общую историю, увиденную с разных сторон.</p>
           <div class="example">
-            <blockquote>Паскаль и Джулия возвращаются к своей первой встрече в кинотеатре в Чикаго тридцать пять лет назад.</blockquote>
-            <div class="listen">послушать отрывок</div>
+            <blockquote data-fr="Pascal et Julia reviennent sur leur première rencontre, dans un cinéma de Chicago, il y a trente-cinq ans.">Паскаль и Джулия возвращаются к своей первой встрече в кинотеатре в Чикаго тридцать пять лет назад.</blockquote>
+            <div class="listen" data-k="ecouter" data-fr="écouter un extrait (en français)">послушать отрывок (на французском языке)</div>
             <iframe title="Отрывок: Созвучие голосов" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/693f4ee59278bf5c1c02cdbe?accentColor=130360&bgColor=f6e6d0&secondaryColor=130f95"></iframe>
           </div>
         </article>
 
         <article class="format">
-          <h3>Важное событие</h3>
-          <p>Свадьба, рождение ребёнка, юбилей… Подкаст в подарок близким или самим себе, на память о важном дне.</p>
+          <h3 data-k="format-3-titre" data-fr="Un événement important">Важное событие</h3>
+          <p data-fr="Mariage, naissance d&#x27;un enfant, anniversaire… Un podcast à offrir à vos proches ou à vous-même, en souvenir d&#x27;un jour important.">Свадьба, рождение ребёнка, юбилей… Подкаст в подарок близким или самим себе, на память о важном дне.</p>
           <div class="example">
-            <blockquote>Семья рассказывает историю Нади, девочки, которую приняли на воспитание и которая оставила свой след в жизни каждого.</blockquote>
-            <div class="listen">послушать отрывок</div>
+            <blockquote data-fr="Une famille raconte l&#x27;histoire de Nadia, une petite fille accueillie chez eux, qui a laissé son empreinte dans la vie de chacun.">Семья рассказывает историю Нади, девочки, которую приняли на воспитание и которая оставила свой след в жизни каждого.</blockquote>
+            <div class="listen" data-k="ecouter" data-fr="écouter un extrait (en français)">послушать отрывок (на французском языке)</div>
             <iframe title="Отрывок: Важное событие" loading="lazy" src="https://embed.acast.com/692bc34ef3d8e925c6a912fc/6930bf13fb6ea8e378359f78?accentColor=130360&bgColor=f6e6d0&secondaryColor=433e3c"></iframe>
           </div>
         </article>
@@ -505,29 +527,29 @@
   <section class="block" id="etapes">
     <div class="card">
       <div class="block-head">
-        <h2>Этапы<span class="dot" aria-hidden="true"></span></h2>
+        <h2 data-k="titre-etapes" data-fr="Comment se crée un podcast">Как создаётся подкаст<span class="dot" aria-hidden="true"></span></h2>
       </div>
       <div class="step">
         <span class="step-num">1.</span>
-        <h3>Знакомство</h3>
-        <p>Всё начинается с беседы. Мы знакомимся, говорим о ваших пожеланиях и вместе решаем, чья история прозвучит: ваша или близкого вам человека.</p>
+        <h3 data-k="etape-1-titre" data-fr="Faire connaissance">Знакомство</h3>
+        <p data-k="etape-1-texte" data-fr="Tout commence par un échange. Nous faisons connaissance, parlons de vos envies et décidons ensemble quelle histoire sera racontée : la vôtre ou celle d&#x27;un de vos proches.">Всё начинается с беседы. Мы знакомимся, говорим о ваших пожеланиях и вместе решаем, чья история прозвучит: ваша или близкого вам человека.</p>
       </div>
       <div class="step">
         <span class="step-num">2.</span>
-        <h3>Запись интервью</h3>
-        <p>Мы встречаемся с рассказчиком, с вами или с вашим близким, в удобном для него месте либо на северо-востоке Парижа. Интервью длится от 45 минут до 2 часов, в зависимости от проекта.</p>
+        <h3 data-fr="L&#x27;enregistrement de l&#x27;interview">Запись интервью</h3>
+        <p data-k="etape-2-texte" data-fr="Nous retrouvons la personne qui raconte, vous ou votre proche, dans le lieu qui lui convient ou dans le nord-est de Paris. L&#x27;interview dure de 45 minutes à 2 heures, selon le projet.">Мы встречаемся с рассказчиком, с вами или с вашим близким, в удобном для него месте либо на северо-востоке Парижа. Интервью длится от 45 минут до 2 часов, в зависимости от проекта.</p>
       </div>
       <div class="step">
         <span class="step-num">3.</span>
-        <h3>Создание выпусков</h3>
-        <p>Из интервью рождается один или несколько выпусков по 20–40 минут. У каждого есть авторский текст, свой ритм и звуковое оформление.</p>
+        <h3 data-k="etape-3-titre" data-fr="La création des épisodes">Создание выпусков</h3>
+        <p data-fr="De l&#x27;interview naissent un ou plusieurs épisodes de 20 à 40 minutes. Chacun a son texte de narration, son propre rythme et son habillage sonore.">Из интервью рождается один или несколько выпусков по 20–40 минут. У каждого есть авторский текст, свой ритм и звуковое оформление.</p>
       </div>
       <div class="step">
         <span class="step-num">4.</span>
-        <h3>Слушать, делиться, хранить</h3>
-        <p>Вы и все, с кем вы захотите поделиться, получите по электронной почте или в отдельной группе WhatsApp ссылку на закрытый сайт, где выпуски можно слушать и скачать. По желанию мы передадим их и на флеш-накопителе.</p>
+        <h3 data-k="etape-4-titre" data-fr="Écouter, partager, conserver">Слушать, делиться, хранить</h3>
+        <p data-k="etape-4-texte" data-fr="Vous et toutes les personnes avec qui vous voulez les partager recevrez, par e-mail ou dans un groupe WhatsApp dédié, un lien vers un site privé où l&#x27;on peut écouter et télécharger les épisodes. Sur demande, nous les remettons aussi sur clé USB.">Вы и все, с кем вы захотите поделиться, получите по электронной почте или в отдельной группе WhatsApp ссылку на закрытый сайт, где выпуски можно слушать и скачать. По желанию мы передадим их и на флеш-накопителе.</p>
       </div>
-      <div class="note">Вместе с выпусками вы получите исходные записи без монтажа.</div>
+      <div class="note" data-k="note-rushes" data-fr="Avec les épisodes, vous recevrez les enregistrements bruts, non montés.">Вместе с выпусками вы получите исходные записи без монтажа.</div>
     </div>
   </section>
 
@@ -535,46 +557,46 @@
   <section class="block" id="forfaits">
     <div class="card">
       <div class="block-head">
-        <h2>Стоимость<span class="dot" aria-hidden="true"></span></h2>
-        <span class="mono">ориентировочные цены</span>
+        <h2 data-k="titre-prix" data-fr="Le prix">Стоимость<span class="dot" aria-hidden="true"></span></h2>
+        <span class="mono" data-fr="prix indicatifs">ориентировочные цены</span>
       </div>
-      <p class="intro-row">Каждый подкаст уникален. Стоимость зависит от количества выпусков, сложности монтажа и ваших пожеланий.</p>
+      <p class="intro-row" data-k="prix-intro" data-fr="Chaque podcast est unique. Le prix dépend du nombre d&#x27;épisodes, de la complexité du montage et de vos souhaits.">Каждый подкаст уникален. Стоимость зависит от количества выпусков, сложности монтажа и ваших пожеланий.</p>
       <div class="cells cols-3">
         <div class="phase">
-          <h3>Подготовка</h3>
+          <h3 data-fr="Préparation">Подготовка</h3>
           <div class="phase-item">
-            <strong>Знакомство</strong>
-            <p>Подготовка и интервью.</p>
-            <span class="duration">от <span class="half" aria-label="половина"><sup>1</sup>/<sub>2</sub></span> до 2 дней на серию</span>
+            <strong data-fr="Faire connaissance">Знакомство</strong>
+            <p data-fr="Préparation et interview.">Подготовка и интервью.</p>
+            <span class="duration" data-fr="de ½ à 2 jours par série">от <span class="half" aria-label="половина"><sup>1</sup>/<sub>2</sub></span> до 2 дней на серию</span>
           </div>
         </div>
         <div class="phase">
-          <h3>Создание</h3>
+          <h3 data-fr="Création">Создание</h3>
           <div class="phase-item">
-            <strong>Чистка записи</strong>
-            <p>Убираем паузы, запинки и слова-паразиты.</p>
-            <span class="duration">от <span class="half" aria-label="половина"><sup>1</sup>/<sub>2</sub></span> до 1 дня на выпуск</span>
+            <strong data-fr="Nettoyage de l&#x27;enregistrement">Чистка записи</strong>
+            <p data-fr="Nous supprimons les pauses, les hésitations et les mots parasites.">Убираем паузы, запинки и слова-паразиты.</p>
+            <span class="duration" data-fr="de ½ à 1 jour par épisode">от <span class="half" aria-label="половина"><sup>1</sup>/<sub>2</sub></span> до 1 дня на выпуск</span>
           </div>
           <div class="phase-item">
-            <strong>Монтаж и звуковое оформление</strong>
-            <p>Монтаж, авторский текст, музыка.</p>
-            <span class="duration">1–2 дня на выпуск</span>
+            <strong data-fr="Montage et habillage sonore">Монтаж и звуковое оформление</strong>
+            <p data-fr="Montage, texte de narration, musique.">Монтаж, авторский текст, музыка.</p>
+            <span class="duration" data-fr="1 à 2 jours par épisode">1–2 дня на выпуск</span>
           </div>
         </div>
         <div class="phase">
-          <h3>Передача</h3>
+          <h3 data-k="prix-remise" data-fr="Remise (litt. « transmission »)">Передача</h3>
           <div class="phase-item">
-            <strong>Доступ для вас и ваших близких</strong>
-            <p>Закрытый сайт, ссылки для скачивания.</p>
-            <span class="duration">от <span class="half" aria-label="половина"><sup>1</sup>/<sub>2</sub></span> до 1 дня на серию</span>
+            <strong data-fr="Un accès pour vous et vos proches">Доступ для вас и ваших близких</strong>
+            <p data-fr="Site privé, liens de téléchargement.">Закрытый сайт, ссылки для скачивания.</p>
+            <span class="duration" data-fr="de ½ à 1 jour par série">от <span class="half" aria-label="половина"><sup>1</sup>/<sub>2</sub></span> до 1 дня на серию</span>
           </div>
         </div>
       </div>
       <div class="price">
-        <p>После первой беседы мы подготовим для вас индивидуальный расчёт.</p>
+        <p data-k="prix-devis" data-fr="Après le premier échange, nous préparerons pour vous un devis personnalisé.">После первой беседы мы подготовим для вас индивидуальный расчёт.</p>
         <div class="from">
-          <span class="mono">от</span>
-          <strong>850 € за выпуск<span class="dot" aria-hidden="true"></span></strong>
+          <span class="mono" data-fr="à partir de">от</span>
+          <strong data-fr="850 € par épisode">850 € за выпуск<span class="dot" aria-hidden="true"></span></strong>
         </div>
       </div>
     </div>
@@ -584,9 +606,9 @@
   <section class="block" id="contact">
     <div class="card">
       <div class="contact-main">
-        <h2>Поделитесь своим замыслом<span class="dot" aria-hidden="true"></span></h2>
-        <p>Расскажите, чью историю вам хотелось бы сохранить. Мы вскоре ответим на ваши вопросы, подготовим расчёт и расскажем о следующих шагах.</p>
-        <a class="btn" href="mailto:contact@lesnouvellescassettes.fr">написать нам →</a>
+        <h2 data-k="titre-contact" data-fr="Partagez-nous votre projet (« замысел » : idée, intention)">Поделитесь своим замыслом<span class="dot" aria-hidden="true"></span></h2>
+        <p data-k="contact-texte" data-fr="Dites-nous quelle histoire vous aimeriez conserver. Nous répondrons rapidement à vos questions, préparerons un devis et vous présenterons les prochaines étapes.">Расскажите, чью историю вам хотелось бы сохранить. Мы вскоре ответим на ваши вопросы, подготовим расчёт и расскажем о следующих шагах.</p>
+        <a class="btn" href="mailto:contact@lesnouvellescassettes.fr" data-k="bouton-mail" data-fr="nous écrire →">написать нам →</a>
       </div>
       <div class="cells card-row contact-links rule">
         <a href="mailto:contact@lesnouvellescassettes.fr">contact@lesnouvellescassettes.fr</a>
@@ -600,8 +622,8 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <span><a href="../mentions-legales.html" hreflang="fr"><strong>Юридическая информация (на французском)</strong></a></span>
-    <span>Контакты: contact@lesnouvellescassettes.fr</span>
+    <span><a href="../mentions-legales.html" hreflang="fr"><strong data-fr="Mentions légales (en français)">Юридическая информация (на французском)</strong></a></span>
+    <span data-fr="Contact : contact@lesnouvellescassettes.fr">Контакты: contact@lesnouvellescassettes.fr</span>
   </div>
 </footer>
 
@@ -610,18 +632,31 @@
   (function(){
     var btn = document.getElementById('menuBtn');
     var nav = document.getElementById('mainNav');
+    var lang = nav.querySelector('.lang');
     var label = btn.textContent, labelClose = btn.getAttribute('data-close');
-    function close(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent = label; }
-    btn.addEventListener('click', function(){
-      var open = nav.classList.toggle('open');
+    // Menu ouvert : le bouton devient une croix.
+    var cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    function setOpen(open){
+      nav.classList.toggle('open', open);
+      btn.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.textContent = open ? labelClose : label;
-    });
-    nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
+      if (open){ btn.innerHTML = cross; btn.setAttribute('aria-label', labelClose); }
+      else { btn.textContent = label; btn.removeAttribute('aria-label'); if (lang) lang.open = false; }
+    }
+    btn.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+    nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setOpen(false); }); });
     document.addEventListener('click', function(e){
-      if (!nav.contains(e.target) && !btn.contains(e.target)) close();
+      if (lang && !lang.contains(e.target)) lang.open = false;
+      if (!nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){ if (lang) lang.open = false; setOpen(false); }
     });
   })();
+</script>
+<script>
+  // Relecture de la traduction : ajouter ?relecture à l'adresse de la page (…/ru/?relecture)
+  if (/[?&]relecture\b/.test(location.search)){ var rl = document.createElement('script'); rl.src = 'relecture.js'; document.body.appendChild(rl); }
 </script>
 </body>
 </html>

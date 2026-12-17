@@ -145,13 +145,11 @@
       transition:background .2s ease;
     }
     .nav a:hover{background:var(--card)}
-    .nav a + a:not(.nav-cta)::before{
+    .nav > a + a::before{
       content:""; position:absolute; left:-4.5px; top:50%;
       width:1px; height:14px; transform:translateY(-50%);
       background:#B9B6AC;
     }
-    .nav a.nav-cta{border:var(--line) solid var(--ink); background:var(--card); margin-left:8px}
-    .nav a.nav-cta:hover{background:var(--ink); color:var(--card)}
     .menu-btn{
       display:none;
       font-family:var(--mono); font-size:14px;
@@ -159,12 +157,34 @@
       border:var(--line) solid var(--ink); border-radius:8px;
       padding:6px 14px; cursor:pointer;
     }
-    /* Sélecteur de langue */
-    .lang{display:flex; align-items:center; font-family:var(--mono); font-size:13px}
-    .lang .sep{color:#B9B6AC}
-    .nav .lang a{padding:5px 4px}
-    .nav .lang a[aria-current="page"]{background:var(--ink); color:var(--card); text-decoration:none}
-    .nav .lang a:not([aria-current]){text-decoration:underline; text-decoration-color:#B9B6AC; text-underline-offset:3px}
+    .menu-btn svg{display:block; width:17px; height:17px}
+    .menu-btn.is-open{padding:6px 10px}
+    /* Sélecteur de langue : la langue affichée est dans un encadré blanc ;
+       un clic sur l'encadré déroule les autres langues. */
+    .lang{position:relative; margin-left:8px; font-family:var(--mono); font-size:14px}
+    .lang summary{
+      list-style:none; cursor:pointer; user-select:none;
+      display:flex; align-items:center; justify-content:center; gap:8px;
+      padding:6px 10px 6px 12px;
+      border:var(--line) solid var(--ink); border-radius:8px; background:var(--card);
+      transition:background .2s ease, color .2s ease;
+    }
+    .lang summary::-webkit-details-marker{display:none}
+    .lang summary::after{
+      content:""; width:6px; height:6px;
+      border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+      transform:translateY(-2px) rotate(45deg); transition:transform .2s ease;
+    }
+    .lang[open] summary::after{transform:translateY(1px) rotate(-135deg)}
+    @media (hover: hover){ .lang summary:hover{background:var(--ink); color:var(--card)} }
+    .lang-menu{
+      position:absolute; top:calc(100% + 6px); right:0; min-width:100%;
+      display:flex; flex-direction:column;
+      background:var(--card); border:var(--line) solid var(--ink); border-radius:8px; overflow:hidden;
+    }
+    .nav .lang-menu a{padding:8px 12px; border-radius:0; text-align:center}
+    .nav .lang-menu a + a{border-top:1px solid #D3D1C9}
+    .nav .lang-menu a:hover{background:var(--hover)}
 
     /* ---------- Hero : la carte de visite ---------- */
     .hero{margin-top:clamp(16px, 2.5vw, 24px)}
@@ -340,11 +360,11 @@
       }
       .nav:not(.open){display:none}
       .nav a{padding:12px 4px; border-radius:0; border-bottom:1px solid #D3D1C9}
-      .nav a + a:not(.nav-cta)::before{display:none}
-      .nav a.nav-cta{margin:12px 0 0; text-align:center; border-radius:10px}
-      .lang{margin:12px 0 0; justify-content:center; gap:10px; font-size:15px}
-      .lang .sep{display:none}
-      .nav .lang a{flex:1; max-width:96px; min-height:44px; display:flex; align-items:center; justify-content:center; padding:8px; border:var(--line) solid var(--ink); border-radius:10px; background:var(--card)}
+      .nav > a + a::before{display:none}
+      .lang{margin:16px 0 0; display:flex; flex-direction:column; align-items:center; font-size:15px}
+      .lang summary{min-width:96px; min-height:44px; border-radius:10px}
+      .lang-menu{position:static; margin-top:8px; min-width:96px; border-radius:10px}
+      .nav .lang-menu a{min-height:44px; display:flex; align-items:center; justify-content:center; padding:8px; border-bottom:0}
     }
     @media (max-width: 860px){
       .cols-3{grid-template-columns:1fr}
@@ -378,10 +398,11 @@
       <a href="#formats">les formats</a>
       <a href="#etapes">les étapes</a>
       <a href="#forfaits">les forfaits</a>
-      <a href="#contact" class="nav-cta">contact</a>
-      <div class="lang" role="group" aria-label="Langue · Language · Язык">
-        <a href="./" lang="fr" hreflang="fr" aria-current="page">FR</a><span class="sep" aria-hidden="true">·</span><a href="en/" lang="en" hreflang="en">EN</a><span class="sep" aria-hidden="true">·</span><a href="ru/" lang="ru" hreflang="ru">RU</a>
-      </div>
+      <a href="#contact">contact</a>
+      <details class="lang">
+        <summary aria-label="Langue · Language · Язык : Français">FR</summary>
+        <div class="lang-menu"><a href="en/" lang="en" hreflang="en" title="English">EN</a><a href="ru/" lang="ru" hreflang="ru" title="Русский">RU</a></div>
+      </details>
     </nav>
   </div>
 </header>
@@ -636,16 +657,25 @@
   (function(){
     var btn = document.getElementById('menuBtn');
     var nav = document.getElementById('mainNav');
+    var lang = nav.querySelector('.lang');
     var label = btn.textContent, labelClose = btn.getAttribute('data-close');
-    function close(){ nav.classList.remove('open'); btn.setAttribute('aria-expanded','false'); btn.textContent = label; }
-    btn.addEventListener('click', function(){
-      var open = nav.classList.toggle('open');
+    // Menu ouvert : le bouton devient une croix.
+    var cross = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+    function setOpen(open){
+      nav.classList.toggle('open', open);
+      btn.classList.toggle('is-open', open);
       btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      btn.textContent = open ? labelClose : label;
-    });
-    nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', close); });
+      if (open){ btn.innerHTML = cross; btn.setAttribute('aria-label', labelClose); }
+      else { btn.textContent = label; btn.removeAttribute('aria-label'); if (lang) lang.open = false; }
+    }
+    btn.addEventListener('click', function(){ setOpen(!nav.classList.contains('open')); });
+    nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ setOpen(false); }); });
     document.addEventListener('click', function(e){
-      if (!nav.contains(e.target) && !btn.contains(e.target)) close();
+      if (lang && !lang.contains(e.target)) lang.open = false;
+      if (!nav.contains(e.target) && !btn.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', function(e){
+      if (e.key === 'Escape'){ if (lang) lang.open = false; setOpen(false); }
     });
   })();
 </script>
