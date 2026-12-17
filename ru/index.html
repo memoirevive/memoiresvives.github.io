@@ -229,7 +229,9 @@
     /* Traduction du nom, à environ 80 % de « Les Nouvelles Cassettes ».
        Special Elite n'a pas de cyrillique : IBM Plex Mono, passé dans un léger
        filtre d'encre (#encre, en bas de page), imite le tapé machine. */
-    .hero-sub{font-family:"IBM Plex Mono", "Courier New", Courier, monospace; font-weight:500; font-size:clamp(19px, 3vw, 34px); letter-spacing:.05em; color:var(--muted); line-height:1; white-space:nowrap; filter:url(#encre)}
+    .hero-sub{font-family:"IBM Plex Mono", "Courier New", Courier, monospace; font-weight:500; font-size:clamp(19px, 3vw, 34px); letter-spacing:.05em; color:var(--muted); line-height:1; white-space:nowrap; filter:url(#encre); display:inline-block; transform:skewX(-8deg)}
+    /* Léger italique : une inclinaison de 8° garde la forme droite des lettres
+       (le vrai italique cyrillique change le dessin de т, и, д…). */
 
     /* ---------- Sections ---------- */
     section.block{margin-top:clamp(48px, 7vw, 80px)}
